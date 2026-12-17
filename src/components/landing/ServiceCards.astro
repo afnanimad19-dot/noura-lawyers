@@ -25,7 +25,7 @@ const span = (i: number) => {
     <ul class="mt-12 grid auto-rows-[15rem] grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-4 md:auto-rows-[17rem]">
       {cards.map((s, i) => (
         <li class={`reveal zoom-card group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] ${span(i)}`} style={`transition-delay:${(i % 4) * 70}ms`}>
-          {s.image && <img src={s.image.src} alt={s.image.alt} class="mono absolute inset-0 h-full w-full object-cover opacity-55 transition-opacity duration-700 group-hover:opacity-80" loading="lazy" decoding="async" width="900" height="700" />}
+          {s.image && <img src={s.image.src} alt={s.image.alt} class="absolute inset-0 h-full w-full object-cover opacity-55 transition-opacity duration-700 group-hover:opacity-80" loading="lazy" decoding="async" width="900" height="700" />}
           <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10"></div>
           <div class="absolute inset-x-0 top-0 flex items-start justify-between p-5">
             <span class="index">0{i + 1}</span>

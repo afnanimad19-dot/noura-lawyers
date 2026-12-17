@@ -11,9 +11,9 @@ const video = c.media?.heroVideo; const poster = c.media?.heroPoster || c.hero.i
 <section class="relative isolate min-h-[100svh] overflow-hidden" data-parallax>
   <div class="absolute inset-0 -z-10">
     {video ? (
-      <video class="plx mono h-full w-full scale-105 object-cover" data-depth="14" src={video} poster={poster} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <video class="plx h-full w-full scale-105 object-cover" data-depth="14" src={video} poster={poster} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
     ) : (
-      <img src={c.hero.image.src} alt="" class="plx mono h-full w-full scale-105 object-cover object-center" data-depth="14" width="1920" height="1080" fetchpriority="high" decoding="async" />
+      <img src={c.hero.image.src} alt="" class="plx h-full w-full scale-105 object-cover object-center" data-depth="14" width="1920" height="1080" fetchpriority="high" decoding="async" />
     )}
     <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/35 to-ink"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/20 to-transparent"></div>

@@ -27,7 +27,7 @@ export interface LandingContent {
     formHeading: string;
     formNote: string;
   };
-  media?: { heroVideo?: string; heroPoster?: string; statement?: ImageRef; finalCta?: ImageRef };
+  media?: { heroVideo?: string; heroPoster?: string; statement?: ImageRef; why?: ImageRef; finalCta?: ImageRef };
   trust: string[];
   intro: { heading: string; paras: string[] };
   services: { heading: string; intro: string; cards: ServiceCard[] };

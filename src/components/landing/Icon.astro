@@ -1,48 +1,25 @@
 ---
+/** Lucide icons (ISC licence), inlined at build time. Brand marks (WhatsApp) are kept as their own paths. */
+import { readFileSync } from 'node:fs';
 import type { IconName } from '../../content/landing/types';
 interface Props { name: IconName | 'phone' | 'whatsapp' | 'mail' | 'arrow' | 'check' | 'pin' | 'clock' | 'lock' | 'plus'; class?: string }
 const { name, class: cls = 'h-6 w-6' } = Astro.props;
-const paths: Record<string, string> = {
-  building: 'M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 7h2m2 0h2M9 11h2m2 0h2M9 15h2m2 0h2',
-  document: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6',
-  refund: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 8v4l3 2',
-  key: 'M15 7a4 4 0 1 1-2.6 7L8 18l-2 2H3v-3l6.4-6.4A4 4 0 0 1 15 7z',
-  contract: 'M8 3h8l4 4v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM10 17l2-6 3 4',
-  gavel: 'M14 4l6 6M9 9l6 6M4 20l7-7M15 3l-4 4 6 6 4-4z',
-  family: 'M9 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM3 21v-4a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4M15 13h2a3 3 0 0 1 3 3v5',
-  child: 'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM7 21v-5a5 5 0 0 1 10 0v5M9 21h6',
-  balance: 'M12 3v18M5 21h14M12 6l-6 2 3 7a3 3 0 0 1-6 0l3-7M12 6l6 2-3 7a3 3 0 0 0 6 0l-3-7',
-  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
-  handshake: 'M3 11l4-4h4l3 3 3-3h4l-3 10h-3l-3-3-2 2H6zM8 15l2 2',
-  scroll: 'M6 4h11a2 2 0 0 1 2 2v2H9v10a2 2 0 0 1-4 0V6a2 2 0 0 1 1-2zM9 8h11v9a3 3 0 0 1-3 3H7',
-  inheritance: 'M12 4v6M8 10h8M12 10v10M6 14h4v6H6zM14 14h4v6h-4z',
-  invoice: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h4',
-  bank: 'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18',
-  cheque: 'M3 7h18v10H3zM6 13h5M14 13h4M6 10h3',
-  enforce: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4',
-  notice: 'M4 5h16v11H8l-4 4zM12 8v4M12 14h.01',
-  world: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.5 9h17M3.5 15h17M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
-  shield: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',
-  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',
-  fraud: 'M12 3l9 16H3zM12 10v4M12 17h.01',
-  briefcase: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
-  cyber: 'M4 5h16v11H4zM2 20h20M9 9l-2 2 2 2M15 9l2 2-2 2',
-  complaint: 'M5 4h14v12H9l-4 4zM9 8h6M9 11h4',
-  court: 'M4 21h16M6 21V11M18 21V11M3 11h18L12 4zM10 15h4',
-  appeal: 'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6',
-  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
-  mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
-  arrow: 'M7 17L17 7M9 7h8v8',
-  check: 'M5 12l4 4L19 6',
-  pin: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
-  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
-  lock: 'M6 11h12v10H6zM9 11V7a3 3 0 0 1 6 0v4',
-  plus: 'M12 5v14M5 12h14',
+const lucide: Record<string, string> = {
+  building: 'building-2', document: 'file-text', refund: 'receipt', key: 'key-round', contract: 'file-signature', gavel: 'gavel',
+  family: 'users', child: 'baby', balance: 'scale', globe: 'globe', handshake: 'handshake', scroll: 'scroll-text', inheritance: 'house',
+  invoice: 'receipt-text', bank: 'landmark', cheque: 'banknote', enforce: 'shield-check', notice: 'mail-warning', world: 'earth', shield: 'shield',
+  search: 'search', fraud: 'triangle-alert', briefcase: 'briefcase', cyber: 'laptop', complaint: 'file-warning', court: 'landmark', appeal: 'undo-2',
+  phone: 'phone', mail: 'mail', arrow: 'arrow-up-right', check: 'check', pin: 'map-pin', clock: 'clock', lock: 'lock', plus: 'plus',
 };
-const isWa = name === 'whatsapp';
+let inner = '';
+if (name !== 'whatsapp') {
+  const file = lucide[name] || 'file-text';
+  const svg = readFileSync(new URL(`../../../node_modules/lucide-static/icons/${file}.svg`, import.meta.url), 'utf8');
+  inner = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+}
 ---
-{isWa ? (
+{name === 'whatsapp' ? (
   <svg class={cls} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.05 0C5.5 0 .2 5.3.2 11.85c0 2.1.55 4.1 1.6 5.9L0 24l6.4-1.7a11.8 11.8 0 0 0 5.65 1.45c6.55 0 11.85-5.3 11.85-11.85 0-3.15-1.25-6.15-3.4-8.4zM12.05 21.8c-1.75 0-3.5-.5-5-1.4l-.35-.2-3.8 1 1-3.7-.25-.4a9.8 9.8 0 0 1-1.5-5.25c0-5.45 4.45-9.9 9.9-9.9 2.65 0 5.15 1.05 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.45-4.45 9.95-9.9 9.95zm5.4-7.4c-.3-.15-1.75-.85-2.05-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.15.2-.35.2-.65.05-.3-.15-1.25-.45-2.4-1.45-.9-.8-1.5-1.75-1.65-2.05-.15-.3 0-.45.15-.6l.45-.5c.15-.15.2-.3.3-.5.1-.2.05-.35 0-.5-.1-.15-.65-1.6-.9-2.2-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.05-.75.35-.25.3-1 1-1 2.4s1.05 2.75 1.2 2.95c.15.2 2.05 3.15 5 4.4.7.3 1.25.5 1.65.6.7.25 1.35.2 1.85.1.55-.1 1.75-.7 2-1.4.25-.7.25-1.3.15-1.4-.05-.15-.25-.2-.55-.35z"/></svg>
 ) : (
-  <svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name] || paths.document}></path></svg>
+  <svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={inner} />
 )}

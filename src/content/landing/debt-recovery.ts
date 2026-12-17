@@ -4,7 +4,7 @@ export const debtRecovery: LandingContent = {
   slug: 'debt-recovery-lawyers-dubai',
   serviceValue: 'Debt Recovery & Financial Disputes',
   campaign: 'debt-recovery',
-  media: { statement: { src: '/media/home/team-review.jpg', alt: 'A legal team reviewing case files together' }, finalCta: { src: '/media/banners/contact.jpg', alt: 'Dubai Business Bay canal and skyline at dusk' } },
+  media: { statement: { src: '/media/generated/de-statement.webp', alt: 'A finance office at dusk overlooking the financial district' }, why: { src: '/media/generated/de-why.webp', alt: 'A bridge over the Dubai canal at dusk' }, finalCta: { src: '/media/generated/de-cta.webp', alt: 'Dubai’s financial district skyline at blue hour' } },
   meta: {
     title: 'Debt Recovery Dubai | Debt Collection Lawyers UAE | Noura Lawyers',
     description: 'Debt recovery and debt collection lawyers in Dubai. Commercial debt recovery, unpaid invoices, bounced cheques, banking disputes and judgment enforcement across the UAE. Request a case assessment from Noura Lawyers.',
@@ -16,7 +16,7 @@ export const debtRecovery: LandingContent = {
     eyebrow: 'Debt recovery & financial dispute lawyers',
     h1: 'Debt Recovery & Debt Collection Lawyers in Dubai',
     sub: 'Unpaid invoices, dishonoured cheques, defaulting customers and unenforced judgments. Our debt recovery lawyers in Dubai recover what you are owed through legal notices, negotiation, court action and enforcement across the UAE and abroad.',
-    image: { src: '/media/generated/de-hero.webp', alt: 'Night view of Dubai’s financial district from a dark office with a ledger on the desk' },
+    image: { src: '/media/generated/de-hero.webp', alt: 'Night view of Dubai’s financial district from a dark office' },
     primaryCta: 'Request a Debt Recovery Case Assessment',
     formHeading: 'Request a debt recovery case assessment',
     formNote: 'Tell us who owes you, roughly how much and how long it has been outstanding. We will assess the recovery options and contact you.',

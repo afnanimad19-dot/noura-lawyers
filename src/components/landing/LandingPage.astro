@@ -8,11 +8,10 @@ import ServiceCards from './ServiceCards.astro';
 import Audiences from './Audiences.astro';
 import Why from './Why.astro';
 import Process from './Process.astro';
-import Lawyers from './Lawyers.astro';
 import Faq from './Faq.astro';
 import FinalCta from './FinalCta.astro';
-interface Props { content: LandingContent; whyImage: { src: string; alt: string } }
-const { content, whyImage } = Astro.props;
+interface Props { content: LandingContent }
+const { content } = Astro.props;
 ---
 <LandingLayout content={content}>
   <Hero content={content} />
@@ -20,9 +19,8 @@ const { content, whyImage } = Astro.props;
   <Intro content={content} />
   <ServiceCards content={content} />
   <Audiences content={content} />
-  <Why content={content} image={whyImage} />
+  <Why content={content} />
   <Process content={content} />
-  <Lawyers content={content} />
   <Faq content={content} />
   <FinalCta content={content} />
 </LandingLayout>

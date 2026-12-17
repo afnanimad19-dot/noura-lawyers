@@ -4,7 +4,7 @@ export const realEstate: LandingContent = {
   slug: 'real-estate-lawyers-dubai',
   serviceValue: 'Real Estate & Property Disputes',
   campaign: 'real-estate',
-  media: { heroVideo: '/media/hero.mp4', heroPoster: '/media/hero-poster.webp', statement: { src: '/media/banners/contact.jpg', alt: 'Dubai Business Bay canal and skyline at dusk' }, finalCta: { src: '/media/practice-poster.webp', alt: 'Marble columns of a courthouse in dramatic light' } },
+  media: { statement: { src: '/media/generated/re-statement.webp', alt: 'Business Bay canal and towers at golden hour' }, why: { src: '/media/generated/re-why.webp', alt: 'Luxury villa entrance in Dubai at dusk' }, finalCta: { src: '/media/generated/re-cta.webp', alt: 'Aerial view of Dubai Marina at sunset' } },
   meta: {
     title: 'Real Estate Lawyer Dubai | Property Dispute Lawyers | Noura Lawyers',
     description: 'Real estate and property dispute lawyers in Dubai. Off-plan disputes, developer claims, refunds, rental disputes and property litigation. Request a confidential consultation with Noura Lawyers, Business Bay.',
@@ -16,7 +16,7 @@ export const realEstate: LandingContent = {
     eyebrow: 'Real estate & property dispute lawyers',
     h1: 'Real Estate & Property Dispute Lawyers in Dubai',
     sub: 'Off-plan delays, developer disputes, refund claims, rental disagreements and contract breaches. Our Dubai real estate lawyers protect your property investment and act for you before the courts, RERA and the Rental Dispute Centre.',
-    image: { src: '/media/services/real-estate-construction.jpg', alt: 'Dubai skyline and property development, representing real estate dispute lawyers in Dubai' },
+    image: { src: '/media/generated/re-hero.webp', alt: 'Dubai skyline with the Burj Khalifa seen from a law office at golden hour' },
     primaryCta: 'Request a Property Legal Consultation',
     formHeading: 'Request a property legal consultation',
     formNote: 'Tell us briefly about your property matter. A lawyer from our real estate team will contact you to arrange a confidential consultation.',

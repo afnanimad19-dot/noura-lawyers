@@ -2,8 +2,9 @@
 import type { LandingContent } from '../../content/landing/types';
 import { whyDefaults } from '../../content/landing/shared';
 import Icon from './Icon.astro';
-interface Props { content: LandingContent; image: { src: string; alt: string } }
-const { content: c, image } = Astro.props;
+interface Props { content: LandingContent }
+const { content: c } = Astro.props;
+const image = c.media?.why || { src: '/media/banners/experts.jpg', alt: 'The Noura Lawyers team in their Dubai office' };
 const items = c.why.items.length ? c.why.items : whyDefaults;
 ---
 <section id="why-us" class="relative px-5 py-16 md:px-10 md:py-24">
@@ -14,7 +15,7 @@ const items = c.why.items.length ? c.why.items : whyDefaults;
     </div>
     <div class="mt-12 grid gap-4 lg:grid-cols-12">
       <div class="reveal-img relative overflow-hidden rounded-2xl lg:col-span-5" style={`grid-row: span ${items.length}`}>
-        <img src={image.src} alt={image.alt} class="mono h-full min-h-[22rem] w-full object-cover" loading="lazy" decoding="async" width="900" height="1200" />
+        <img src={image.src} alt={image.alt} class="h-full min-h-[22rem] w-full object-cover" loading="lazy" decoding="async" width="900" height="1200" />
         <div class="absolute inset-0 bg-gradient-to-t from-ink/85 to-transparent"></div>
         <p class="display absolute bottom-6 left-6 right-6 text-3xl italic text-white md:text-4xl">A firm where rigour meets genuine care.</p>
       </div>

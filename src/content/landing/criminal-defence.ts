@@ -4,7 +4,7 @@ export const criminalDefence: LandingContent = {
   slug: 'criminal-lawyers-dubai',
   serviceValue: 'Criminal Defence',
   campaign: 'criminal-defence',
-  media: { heroVideo: '/media/practice.mp4', heroPoster: '/media/practice-poster.webp', statement: { src: '/media/banners/about.jpg', alt: 'A law office overlooking the Dubai skyline at dusk' }, finalCta: { src: '/media/practice-poster.webp', alt: 'Marble columns of a courthouse in dramatic light' } },
+  media: { statement: { src: '/media/generated/cr-statement.webp', alt: 'A lawyer’s desk with law books and the Dubai skyline at night' }, why: { src: '/media/generated/cr-why.webp', alt: 'The entrance of a modern courthouse in Dubai at golden hour' }, finalCta: { src: '/media/generated/cr-cta.webp', alt: 'Dubai skyline at night across the water' } },
   meta: {
     title: 'Criminal Lawyer Dubai | Criminal Defence Lawyers UAE | Noura Lawyers',
     description: 'Criminal defence lawyers in Dubai for investigations, fraud, financial crime, cybercrime, criminal complaints, court representation and appeals. Request a confidential case consultation with Noura Lawyers.',
@@ -16,7 +16,7 @@ export const criminalDefence: LandingContent = {
     eyebrow: 'Criminal defence lawyers',
     h1: 'Criminal Defence Lawyers in Dubai',
     sub: 'If you are under investigation, facing a criminal complaint or already before the court, early advice matters. Our criminal lawyers in Dubai represent individuals, executives and businesses at the police station, the Public Prosecution and every level of the UAE criminal courts.',
-    image: { src: '/media/home/courtroom.jpg', alt: 'Courtroom in Dubai, representing criminal defence lawyers in the UAE' },
+    image: { src: '/media/generated/cr-hero.webp', alt: 'A grand courthouse interior with marble columns in warm light' },
     primaryCta: 'Request a Confidential Case Consultation',
     formHeading: 'Request a confidential case consultation',
     formNote: 'Share only the basics here. Details of the case can be discussed securely once a lawyer contacts you.',

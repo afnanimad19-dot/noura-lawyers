@@ -4,7 +4,7 @@ export const familyDivorce: LandingContent = {
   slug: 'family-divorce-lawyers-dubai',
   serviceValue: 'Family & Divorce Law',
   campaign: 'family-divorce',
-  media: { statement: { src: '/media/home/lawyer-client.jpg', alt: 'A lawyer advising a client in a Dubai office' }, finalCta: { src: '/media/banners/about.jpg', alt: 'A law office overlooking the Dubai skyline at dusk' } },
+  media: { statement: { src: '/media/generated/fa-statement.webp', alt: 'A private lawyer’s office with legal volumes and a reading lamp' }, why: { src: '/media/generated/fa-why.webp', alt: 'A Dubai family home garden at dusk' }, finalCta: { src: '/media/generated/fa-cta.webp', alt: 'Dubai Creek at sunset with a traditional abra' } },
   meta: {
     title: 'Divorce Lawyer Dubai | Family & Child Custody Lawyers | Noura Lawyers',
     description: 'Family and divorce lawyers in Dubai for residents, expatriates and international families. Divorce, child custody, financial settlements and personal status matters. Book a confidential consultation with Noura Lawyers.',
@@ -16,7 +16,7 @@ export const familyDivorce: LandingContent = {
     eyebrow: 'Family & divorce lawyers',
     h1: 'Family & Divorce Lawyers in Dubai',
     sub: 'Discreet, experienced guidance through divorce, child custody, financial settlements and personal status matters. Our family lawyers in Dubai act for UAE nationals, expatriates and international families under UAE law and the applicable foreign law.',
-    image: { src: '/media/generated/fa-hero.webp', alt: 'A discreet consultation room with two armchairs and the Dubai skyline beyond' },
+    image: { src: '/media/generated/fa-hero.webp', alt: 'A discreet consultation room with the Dubai skyline beyond' },
     primaryCta: 'Book a Confidential Consultation',
     formHeading: 'Book a confidential consultation',
     formNote: 'Everything you share is treated in confidence. A family lawyer will contact you privately through the channel you choose.',
