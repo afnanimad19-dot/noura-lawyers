@@ -15,8 +15,9 @@ Updated: 2026-12-17. Repo: https://github.com/afnanimad19-dot/noura-lawyers (bra
 - [x] Phase 11 — preview deployment from Git; production untouched
 
 ## Pending
-- [ ] Client approval of the preview
-- [ ] Production release (deploy approved commit to production; connect the GitHub repo in Vercel → Settings → Git so pushes to `main` auto-deploy)
+- [x] Client approval of the preview (2026-12-17)
+- [x] Production release: `dpl_5mBUH31qhfGPA6fiNau2Zybf2Qda` from commit `20d58be`
+- [ ] Connect the GitHub repo in Vercel → Settings → Git so pushes to `main` auto-deploy
 - [ ] WhatsApp number (`PUBLIC_WHATSAPP_E164`) — WhatsApp CTAs are hidden until set
 - [ ] Email delivery credentials (`RESEND_API_KEY`, `LEAD_FROM_EMAIL` on a verified domain, `LEAD_TO_EMAIL`) — end-to-end delivery test after they are set
 - [ ] Tracking IDs (`PUBLIC_GTM_ID` or `PUBLIC_GA4_ID` + `PUBLIC_ADS_ID` + conversion labels)
@@ -46,7 +47,7 @@ Updated: 2026-12-17. Repo: https://github.com/afnanimad19-dot/noura-lawyers (bra
 - Production build: `astro build` completes in ~2 s locally and ~15 s on Vercel with no errors.
 
 ## Deployment status
-- Production: unchanged, still `dpl_A9urhxkEhAVEHM5jxRpMuYsXdqe7` (drag-and-drop upload). Deep links still 404 there until release.
+- Production: https://noura-lawyers.vercel.app — `dpl_5mBUH31qhfGPA6fiNau2Zybf2Qda` (commit `20d58be`, released 2026-12-17 after preview approval). Verified live: `/about` 200, landing pages 200, `/api/lead` responding, sitemap served. Previous production `dpl_A9urhxkEhAVEHM5jxRpMuYsXdqe7` remains available for instant rollback.
 - Preview: https://noura-lawyers-51uxgpcqr-virgoteam.vercel.app (behind Vercel Authentication; log in to the virgoteam Vercel account to view, or generate a share link from the deployment page).
 
 ## Required credentials (set in Vercel → Project → Settings → Environment Variables)
