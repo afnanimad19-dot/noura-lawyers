@@ -1,43 +1,60 @@
-# Development Checklist — Noura Lawyers landing pages
+# Development Checklist — Noura Lawyers Google Ads landing pages
 
-Updated: 2026-12-17
+Updated: 2026-12-17. Repo: https://github.com/afnanimad19-dot/noura-lawyers (branch `main`). Vercel project: `noura-lawyers` (team virgoteam).
 
 ## Completed
-- [x] Phase 1 technical audit of uploaded build and Vercel project (see AUDIT-AND-PLAN.md)
-- [x] Confirmed production bug: deep links 404 (no SPA rewrite)
-- [x] Proposed architecture and file layout
+- [x] Phase 1 — technical audit of the compiled build and Vercel project (`AUDIT-AND-PLAN.md`)
+- [x] Phase 2 — four landing pages: `/real-estate-lawyers-dubai`, `/family-divorce-lawyers-dubai`, `/debt-recovery-lawyers-dubai`, `/criminal-lawyers-dubai`
+- [x] Phase 3 — existing visual identity reproduced (black `#050505`, gold `#C9A86A`, Instrument Serif + Barlow, glass cards, grain overlay, reveal animations with reduced-motion fallback)
+- [x] Phase 4 — reusable template: header, hero + above-the-fold form, CTAs (consult / call / WhatsApp), trust bar, intro, service cards, who we assist, why Noura, process, team, FAQ, final CTA, footer, privacy notice + disclaimer, mobile sticky bar
+- [x] Phase 5/6 — keyword-led copy per page (meta title/description, H1, H2s, intro, services, FAQs, alt text). No prices, success rates, awards or outcome promises
+- [x] Phase 7 — real form pipeline: client + server validation, loading/success/error states, honeypot, time-to-submit check, per-IP rate limit, optional Turnstile, Resend email + optional webhook delivery. Success is shown only after delivery. Secrets server-side only
+- [x] Phase 8 — centralised tracking (`src/scripts/tracking.ts`): `lead_submit_success`, `click_call`, `click_whatsapp`, `click_email`, `cta_click`; deduplicated per page; UTM + gclid/gbraid/wbraid captured first-party and attached to the lead only; no PII to dataLayer; GTM/GA4/Ads IDs configurable via env
+- [x] Phase 9 — per-page title/description/canonical/Open Graph, one H1, `LegalService` + `Service` + `FAQPage` JSON-LD, lazy images below the fold, `robots.txt`, `sitemap.xml`, cache + security headers
+- [x] Phase 10 — tests (see results below)
+- [x] Phase 11 — preview deployment from Git; production untouched
 
-## Pending (blocked on approval / inputs)
-- [ ] Approval of approach
-- [ ] GitHub repo creation and Vercel connection
-- [ ] WhatsApp number, verified business details, lawyer profiles
-- [ ] Email provider key for lead delivery
-- [ ] Tracking IDs (GTM / GA4 / Ads conversion)
-- [ ] Phases 2–11
+## Pending
+- [ ] Client approval of the preview
+- [ ] Production release (deploy approved commit to production; connect the GitHub repo in Vercel → Settings → Git so pushes to `main` auto-deploy)
+- [ ] WhatsApp number (`PUBLIC_WHATSAPP_E164`) — WhatsApp CTAs are hidden until set
+- [ ] Email delivery credentials (`RESEND_API_KEY`, `LEAD_FROM_EMAIL` on a verified domain, `LEAD_TO_EMAIL`) — end-to-end delivery test after they are set
+- [ ] Tracking IDs (`PUBLIC_GTM_ID` or `PUBLIC_GA4_ID` + `PUBLIC_ADS_ID` + conversion labels)
+- [ ] Confirm business details (phone, email, address, firm-name spelling) and the team members shown per page; headshots
+- [ ] Final production domain → set `PUBLIC_SITE_URL` and update `public/robots.txt` sitemap line
+- [ ] Decision on removing old services from the existing site (requires original React source)
 
 ## Files created
-- ANALYSIS.md, AUDIT-AND-PLAN.md, docs/DEV-CHECKLIST.md, vercel.json (local only, not deployed)
+`astro.config.mjs`, `package.json`, `package-lock.json`, `vercel.json`, `.env.example`, `.gitignore`, `README.md`, `api/lead.ts`, `src/layouts/LandingLayout.astro`, `src/components/landing/*` (Header, Footer, StickyBar, Hero, LeadForm, TrustBar, Intro, ServiceCards, Audiences, Why, Process, Lawyers, Faq, FinalCta, Section, Icon, LandingPage), `src/content/landing/*` (types, shared, real-estate, family-divorce, debt-recovery, criminal-defence, index), `src/pages/*.astro` (4), `src/pages/sitemap.xml.ts`, `src/scripts/*` (form, tracking, attribution, reveal), `src/styles/landing.css`, `public/robots.txt`, `public/favicon.svg`, `docs/DEV-CHECKLIST.md`, `AUDIT-AND-PLAN.md`, `ANALYSIS.md`
 
 ## Files modified
-- none in production
+- Existing site files moved verbatim from the deploy root into `public/` (no content changes). `public/_redirects` kept (ignored by Vercel).
+- `vercel.json` replaces the deployed `{"cleanUrls":true,"trailingSlash":false}` with the same settings plus the SPA fallback rewrite and headers.
 
 ## Technical decisions
-- Do not edit the minified bundle; add static pre-rendered landing pages beside the SPA
-- Astro + Tailwind with existing design tokens; vanilla JS islands only
-- Vercel serverless `api/lead` for form delivery; no secrets in frontend
-- Canonical landing URLs without trailing slash (matches existing `trailingSlash:false`)
+- No source for the React SPA exists, so the minified bundle is untouched; landing pages are pre-rendered static HTML (Astro 7, Tailwind 4) served beside it from the same Vercel project.
+- Vercel checks the filesystem before rewrites, so one catch-all rewrite `/(.*) → /` restores the SPA routes without shadowing landing pages, assets or `/api`. Under `cleanUrls` the destination must be `/`, not `/index.html` (that was the cause of the first two preview 404s).
+- Canonical landing URLs have no trailing slash (matches existing `trailingSlash:false`); the `/slug/` form 308-redirects to the canonical.
+- WhatsApp CTA renders only when a number is configured. "Free consultation" wording deliberately avoided (price claim).
+- Team section lists names/roles already published on the existing site, with monogram avatars instead of the placeholder photo.
 
 ## Testing results
-- Local render of existing build: all 6 routes OK, 0 JS errors (SPA fallback server)
+- Local Playwright sweep, 4 pages × 9 widths (375, 390, 430, 768, 820, 1024, 1280, 1440, 1920): no horizontal overflow, no broken images, exactly one H1, sticky bar visible below 1024px only, no console errors.
+- Form flow (mocked API): validation messages, phone normalised to E.164, service auto-selected, attribution attached, `lead_submit_success` fired once, success panel shown; error path shows a recoverable message and no success; no PII in dataLayer; duplicate call clicks produce one event.
+- `api/lead` unit tests: 503 when unconfigured, 405 on GET, honeypot and too-fast submissions silently dropped, 400 with field name on invalid phone/service/consent, 403 cross-origin, HTML-escaped email body, unknown attribution keys dropped, 429 after 5 requests per 10 min per IP, 502 when the provider fails.
+- Vercel preview (`dpl_HU3z8KEcyboH4zLHu5d2odZ18UNX`, commit `dda0dd2`): landing pages 200 with correct metadata; `/about` and `/services/family-matrimonial` 200 (previously 404 in production); `/slug/` redirects; `/api/lead` live (405 on GET); `sitemap.xml` and `robots.txt` served; media served with cache headers.
+- Production build: `astro build` completes in ~2 s locally and ~15 s on Vercel with no errors.
 
 ## Deployment status
-- Production untouched. Latest prod deployment dpl_A9urhxkEhAVEHM5jxRpMuYsXdqe7 (drag-and-drop)
+- Production: unchanged, still `dpl_A9urhxkEhAVEHM5jxRpMuYsXdqe7` (drag-and-drop upload). Deep links still 404 there until release.
+- Preview: https://noura-lawyers-51uxgpcqr-virgoteam.vercel.app (behind Vercel Authentication; log in to the virgoteam Vercel account to view, or generate a share link from the deployment page).
 
-## Required credentials
-- Email provider API key (Resend recommended) — pending
-- GTM container ID / GA4 ID / Ads conversion ID+label — pending
-- Cloudflare Turnstile keys (optional, stronger spam protection) — pending
+## Required credentials (set in Vercel → Project → Settings → Environment Variables)
+See `.env.example`. Minimum for launch: `RESEND_API_KEY`, `LEAD_FROM_EMAIL`, `LEAD_TO_EMAIL`, `PUBLIC_WHATSAPP_E164`, `PUBLIC_GTM_ID` (or GA4/Ads IDs + labels), `PUBLIC_SITE_URL`.
 
 ## Known limitations
-- Existing site services cannot be edited without original source
-- Preview deployments are behind Vercel Authentication; share links or Vercel login needed to review
+- Form delivery is not yet verified end to end (no email provider configured). The form reports an error and shows phone/email fallback until it is.
+- In-memory rate limiting is per function instance; add a Vercel Firewall rate-limit rule on `/api/lead` for stronger protection.
+- Preview URLs require Vercel login (project deployment protection).
+- Existing SPA still lacks a true 404 page (unknown URLs render the SPA shell), unchanged from before.
+- Existing site services cannot be edited without the original React source.
