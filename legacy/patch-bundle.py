@@ -68,6 +68,11 @@ replace_once('function jC(){const{slug:e}=kx(),t=e?tC(e):void 0;if(!t)return',
 replace_once('const CC=["Real Estate & Construction","Compensation & Insurance","Corporate & Transactional","Family & Matrimonial Law","Intellectual Property","Dispute Resolution"]',
              'const CC=' + json.dumps([x["title"] for x in services]), 'form options')
 
+# 5a. Grids: four services read better as 2x2 / 4-across than a 3-column grid with an orphan
+old_grid = 'sm:grid-cols-2 lg:grid-cols-3",children:Pi.map('
+if s.count(old_grid) != 2: sys.exit('patch grid: expected 2 occurrences, found %d' % s.count(old_grid))
+s = s.replace(old_grid, 'sm:grid-cols-2 xl:grid-cols-4",children:Pi.map(')
+
 # 5. Hero stat
 replace_once('value:"6",label:"Core practice areas"', 'value:"4",label:"Core practice areas"', 'stat')
 
