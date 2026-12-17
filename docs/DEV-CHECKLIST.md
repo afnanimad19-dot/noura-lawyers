@@ -23,7 +23,7 @@ Updated: 2026-12-17. Repo: https://github.com/afnanimad19-dot/noura-lawyers (bra
 - [ ] Tracking IDs (`PUBLIC_GTM_ID` or `PUBLIC_GA4_ID` + `PUBLIC_ADS_ID` + conversion labels)
 - [ ] Confirm business details (phone, email, address, firm-name spelling) and the team members shown per page; headshots
 - [ ] Final production domain → set `PUBLIC_SITE_URL` and update `public/robots.txt` sitemap line
-- [ ] Decision on removing old services from the existing site (requires original React source)
+- [x] Old services removed from the existing site; homepage boxes, Services dropdown and Services page now show the four Ads services and link to the landing pages (compiled bundle patched via `legacy/patch-bundle.py`; original kept in `legacy/original/`). Released to production `dpl_DxKTAKsq9itsgE8DLnCrNq7k1dZS` (commit `e57fe25`)
 
 ## Files created
 `astro.config.mjs`, `package.json`, `package-lock.json`, `vercel.json`, `.env.example`, `.gitignore`, `README.md`, `api/lead.ts`, `src/layouts/LandingLayout.astro`, `src/components/landing/*` (Header, Footer, StickyBar, Hero, LeadForm, TrustBar, Intro, ServiceCards, Audiences, Why, Process, Lawyers, Faq, FinalCta, Section, Icon, LandingPage), `src/content/landing/*` (types, shared, real-estate, family-divorce, debt-recovery, criminal-defence, index), `src/pages/*.astro` (4), `src/pages/sitemap.xml.ts`, `src/scripts/*` (form, tracking, attribution, reveal), `src/styles/landing.css`, `public/robots.txt`, `public/favicon.svg`, `docs/DEV-CHECKLIST.md`, `AUDIT-AND-PLAN.md`, `ANALYSIS.md`
@@ -47,7 +47,7 @@ Updated: 2026-12-17. Repo: https://github.com/afnanimad19-dot/noura-lawyers (bra
 - Production build: `astro build` completes in ~2 s locally and ~15 s on Vercel with no errors.
 
 ## Deployment status
-- Production: https://noura-lawyers.vercel.app — `dpl_5mBUH31qhfGPA6fiNau2Zybf2Qda` (commit `20d58be`, released 2026-12-17 after preview approval). Verified live: `/about` 200, landing pages 200, `/api/lead` responding, sitemap served. Previous production `dpl_A9urhxkEhAVEHM5jxRpMuYsXdqe7` remains available for instant rollback.
+- Production: https://noura-lawyers.vercel.app — `dpl_DxKTAKsq9itsgE8DLnCrNq7k1dZS` (commit `e57fe25`, released 2026-12-17 after preview approval; includes the existing-site services update). Earlier release `dpl_5mBUH31qhfGPA6fiNau2Zybf2Qda` (landing pages only) available for rollback. Verified live: `/about` 200, landing pages 200, `/api/lead` responding, sitemap served. Previous production `dpl_A9urhxkEhAVEHM5jxRpMuYsXdqe7` remains available for instant rollback.
 - Preview: https://noura-lawyers-51uxgpcqr-virgoteam.vercel.app (behind Vercel Authentication; log in to the virgoteam Vercel account to view, or generate a share link from the deployment page).
 
 ## Required credentials (set in Vercel → Project → Settings → Environment Variables)
@@ -58,4 +58,4 @@ See `.env.example`. Minimum for launch: `RESEND_API_KEY`, `LEAD_FROM_EMAIL`, `LE
 - In-memory rate limiting is per function instance; add a Vercel Firewall rate-limit rule on `/api/lead` for stronger protection.
 - Preview URLs require Vercel login (project deployment protection).
 - Existing SPA still lacks a true 404 page (unknown URLs render the SPA shell), unchanged from before.
-- Existing site services cannot be edited without the original React source.
+- Existing site changes are limited to what `legacy/patch-bundle.py` can do by string replacement on the compiled bundle; new layout classes are unavailable because the stylesheet is precompiled. A proper rebuild of the five legacy pages is recommended before any larger change.
