@@ -1,6 +1,6 @@
 export interface ImageRef { src: string; alt: string }
-export interface ServiceCard { title: string; body: string; icon: IconName }
-export interface Audience { title: string; body: string }
+export interface ServiceCard { title: string; body: string; icon: IconName; image?: ImageRef }
+export interface Audience { title: string; body: string; image?: ImageRef }
 export interface WhyItem { title: string; body: string }
 export interface Faq { q: string; a: string }
 export interface Lawyer { id: string; name: string; role: string; focus: string }
@@ -27,6 +27,7 @@ export interface LandingContent {
     formHeading: string;
     formNote: string;
   };
+  media?: { heroVideo?: string; heroPoster?: string; statement?: ImageRef; finalCta?: ImageRef };
   trust: string[];
   intro: { heading: string; paras: string[] };
   services: { heading: string; intro: string; cards: ServiceCard[] };

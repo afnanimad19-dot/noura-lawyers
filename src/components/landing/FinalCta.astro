@@ -6,13 +6,17 @@ import LeadForm from './LeadForm.astro';
 interface Props { content: LandingContent }
 const { content: c } = Astro.props;
 const waHref = firm.whatsapp ? `https://wa.me/${firm.whatsapp}` : null;
+const bg = c.media?.finalCta || { src: '/media/practice-poster.webp', alt: '' };
 ---
-<section class="relative overflow-hidden px-5 py-16 md:px-8 md:py-24" id="final-cta">
-  <div class="pointer-events-none absolute left-1/2 top-0 -z-10 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-gold/10 blur-[120px]"></div>
-  <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:items-center">
+<section class="relative isolate overflow-hidden px-5 py-20 md:px-10 md:py-28" id="final-cta">
+  <div class="absolute inset-0 -z-10">
+    <img src={bg.src} alt="" class="mono h-full w-full object-cover opacity-40" loading="lazy" decoding="async" width="1920" height="1080" />
+    <div class="absolute inset-0 bg-gradient-to-b from-ink via-ink/70 to-ink"></div>
+  </div>
+  <div class="mx-auto grid max-w-[90rem] gap-12 lg:grid-cols-12 lg:items-center">
     <div class="reveal lg:col-span-6">
-      <p class="eyebrow">Take the next step</p>
-      <h2 class="mt-3 font-heading text-4xl leading-[1.02] tracking-[-0.02em] text-white md:text-5xl">{c.finalCta.heading}</h2>
+      <p class="index">10 / TAKE THE NEXT STEP</p>
+      <h2 class="words display mt-5 text-4xl text-white md:text-5xl lg:text-6xl">{c.finalCta.heading}</h2>
       <p class="mt-6 max-w-lg font-body text-lg leading-relaxed text-white/70">{c.finalCta.body}</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href={`tel:${firm.phoneE164}`} data-track="call" class="btn btn-outline"><Icon name="phone" class="h-4 w-4 text-gold" /> {firm.phoneDisplay}</a>
@@ -21,8 +25,6 @@ const waHref = firm.whatsapp ? `https://wa.me/${firm.whatsapp}` : null;
       </div>
       <p class="mt-8 flex items-start gap-2 font-body text-sm text-white/55"><Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {firm.address.street}, {firm.address.area}, {firm.address.city}, UAE</p>
     </div>
-    <div class="reveal lg:col-span-6">
-      <LeadForm content={c} id="consultation-bottom" compact />
-    </div>
+    <div class="reveal lg:col-span-6"><LeadForm content={c} id="consultation-bottom" compact /></div>
   </div>
 </section>

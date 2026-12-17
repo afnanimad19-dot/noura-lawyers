@@ -1,22 +1,37 @@
 ---
 import type { LandingContent } from '../../content/landing/types';
 import { processSteps } from '../../content/landing/shared';
-import Section from './Section.astro';
 import Icon from './Icon.astro';
 interface Props { content: LandingContent }
 const { content: c } = Astro.props;
 ---
-<Section eyebrow="How it works" heading={c.process.heading} intro={c.process.intro} id="process">
-  <ol class="mt-10 grid gap-4 md:grid-cols-4">
-    {processSteps.map((s, i) => (
-      <li class="reveal glass relative rounded-2xl p-6" style={`transition-delay:${i * 80}ms`}>
-        <span class="font-heading text-5xl italic text-gold/70">0{i + 1}</span>
-        <h3 class="mt-3 font-heading text-2xl leading-tight text-white">{s.title}</h3>
-        <p class="mt-2 font-body text-sm leading-relaxed text-white/65">{s.body}</p>
-      </li>
-    ))}
-  </ol>
-  <div class="reveal mt-10 flex flex-wrap gap-3">
-    <a href="#consultation" class="btn btn-primary" data-track="cta-process">{c.hero.primaryCta} <Icon name="arrow" class="h-4 w-4" /></a>
+<section id="process" class="relative border-y border-white/10 bg-white/[0.015] px-5 py-16 md:px-10 md:py-24">
+  <div class="mx-auto max-w-[90rem]">
+    <div class="reveal max-w-3xl">
+      <p class="index">07 / HOW IT WORKS</p>
+      <h2 class="display mt-5 text-4xl text-white md:text-5xl lg:text-6xl">{c.process.heading}</h2>
+      <p class="mt-6 font-body text-base leading-relaxed text-white/65 md:text-lg">{c.process.intro}</p>
+    </div>
+
+    <div class="relative mx-auto mt-14 max-w-4xl" data-timeline>
+      <div class="tl-line absolute left-4 top-0 bottom-0 w-px -translate-x-1/2 md:left-1/2"></div>
+      <div class="tl-progress absolute left-4 top-0 w-px -translate-x-1/2 md:left-1/2" style="height:0%"></div>
+      <ol class="relative flex flex-col gap-14 md:gap-20">
+        {processSteps.map((s, i) => (
+          <li class={`tl-item relative flex flex-col md:flex-row ${i % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
+            <span class="tl-dot absolute left-4 top-1 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-white/30 bg-ink md:left-1/2"></span>
+            <div class="hidden w-1/2 md:block"></div>
+            <div class={`w-full pl-12 md:w-1/2 md:pl-0 ${i % 2 === 0 ? 'md:pr-14 md:text-right' : 'md:pl-14'}`}>
+              <span class="index">STEP 0{i + 1}</span>
+              <h3 class="mt-2 font-heading text-3xl leading-tight text-white">{s.title}</h3>
+              <p class="mt-3 font-body text-base leading-relaxed text-white/65">{s.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="reveal mt-14 flex justify-center">
+      <a href="#consultation" class="btn btn-primary" data-track="cta-process">{c.hero.primaryCta} <Icon name="arrow" class="h-4 w-4" /></a>
+    </div>
   </div>
-</Section>
+</section>
