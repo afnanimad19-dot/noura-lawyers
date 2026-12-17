@@ -1,0 +1,272 @@
+{
+  "re-offplan": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165740_08b9835a-21c0-48df-86ea-5b53df077634.cf5c81fd6b2b7821675d9ab5bcec5c97959a38ce347b43c95fb27cf32e6a64a8.png",
+    "width": 1600,
+    "job": "08b9835a-21c0-48df-86ea-5b53df077634",
+    "fallback": "/media/services/real-estate-construction.jpg"
+  },
+  "re-developer": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165743_8831aceb-42eb-4987-b2ba-b6906437756f.6cf9a0a658c4a272d14e32940feeebb3054cc4963c5fbd78483faa851518dbf2.png",
+    "width": 1600,
+    "job": "8831aceb-42eb-4987-b2ba-b6906437756f",
+    "fallback": "/media/services/real-estate-construction.jpg"
+  },
+  "re-refund": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165736_3ed18bb0-06f8-40bf-bcc7-c7fa0ad5463f.a866ee6815786188d6407ac63611b271d2e64a1e7610603a471a33a525cb017e.png",
+    "width": 1600,
+    "job": "3ed18bb0-06f8-40bf-bcc7-c7fa0ad5463f",
+    "fallback": "/media/services/real-estate-construction.jpg"
+  },
+  "re-rental": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165735_d44407df-9ce9-49c6-aa7a-34318d87d0aa.png",
+    "width": 1600,
+    "job": "d44407df-9ce9-49c6-aa7a-34318d87d0aa",
+    "fallback": "/media/services/real-estate-construction.jpg"
+  },
+  "re-contract": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165738_a8441b3b-4058-435c-bd17-5f86ebad5d6f.png",
+    "width": 1600,
+    "job": "a8441b3b-4058-435c-bd17-5f86ebad5d6f",
+    "fallback": "/media/services/real-estate-construction.jpg"
+  },
+  "re-litigation": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165741_461f1519-bb4b-4c94-a9fa-ef47b49edb57.6ed6d14103f7e7f236971706674745fa7e6e8fc01206beb8cb4608ee529ff1e9.png",
+    "width": 1600,
+    "job": "461f1519-bb4b-4c94-a9fa-ef47b49edb57",
+    "fallback": "/media/services/real-estate-construction.jpg"
+  },
+  "re-aud-investors": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165742_a27afb9d-d2ff-4168-93ac-46af1aea2693.png",
+    "width": 1200,
+    "job": "a27afb9d-d2ff-4168-93ac-46af1aea2693",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "re-aud-landlords": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165742_d42b28c1-14d4-44bc-aec9-5cff00aa276e.c2405235f5c598886bd08d133e7b07a369eb1f76304eb2821dfc30e61756fee9.png",
+    "width": 1200,
+    "job": "d42b28c1-14d4-44bc-aec9-5cff00aa276e",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "re-aud-developers": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165740_397378a4-c19b-454d-b0bc-66eb8dc44765.png",
+    "width": 1200,
+    "job": "397378a4-c19b-454d-b0bc-66eb8dc44765",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "re-aud-construction": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165742_1539d684-53a0-46db-a651-d1a5c008a0af.png",
+    "width": 1200,
+    "job": "1539d684-53a0-46db-a651-d1a5c008a0af",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "fa-hero": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165736_d1c03443-a8ba-44fd-a498-0d235faa8855.181980f261ecee93b0ad97146924a6b057941b2febbd26bbad9dd51b684f1791.png",
+    "width": 1600,
+    "job": "d1c03443-a8ba-44fd-a498-0d235faa8855",
+    "fallback": "/media/services/family-matrimonial.jpg"
+  },
+  "fa-divorce": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165737_27303e97-af6e-44e8-a7d9-1d3aef690af6.cf0f508a3a4dfc27c18530ae07952e88e778eacc347f9170c8ab349e500ae281.png",
+    "width": 1600,
+    "job": "27303e97-af6e-44e8-a7d9-1d3aef690af6",
+    "fallback": "/media/services/family-matrimonial.jpg"
+  },
+  "fa-custody": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165747_a5d4bf3f-d80d-4b50-b5b2-39f056a259d6.png",
+    "width": 1600,
+    "job": "a5d4bf3f-d80d-4b50-b5b2-39f056a259d6",
+    "fallback": "/media/services/family-matrimonial.jpg"
+  },
+  "fa-financial": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165749_250330ff-bf29-4757-be73-a39d6d7bbfed.6cc8a5e6ab826756a4c7c11ae5133c57d39b6a63083c8619af5d439ae136e997.png",
+    "width": 1600,
+    "job": "250330ff-bf29-4757-be73-a39d6d7bbfed",
+    "fallback": "/media/services/family-matrimonial.jpg"
+  },
+  "fa-expat": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165747_c0a32e5c-f6cd-4d50-98df-c4296996f124.200d6aad8964edf17a07a3d3c82d19b060f311dbf11bb79105170403df960b1d.png",
+    "width": 1600,
+    "job": "c0a32e5c-f6cd-4d50-98df-c4296996f124",
+    "fallback": "/media/services/family-matrimonial.jpg"
+  },
+  "fa-mediation": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165745_d8c99cba-75e0-48be-9cd3-ddb8a65ee655.png",
+    "width": 1600,
+    "job": "d8c99cba-75e0-48be-9cd3-ddb8a65ee655",
+    "fallback": "/media/services/family-matrimonial.jpg"
+  },
+  "fa-status": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165748_b2e2e52a-850f-4a11-abee-fcdebcad7d4c.3c753560288a7c26653a620724b63ae22719f2e22ea20092fc62ba92a2298abc.png",
+    "width": 1600,
+    "job": "b2e2e52a-850f-4a11-abee-fcdebcad7d4c",
+    "fallback": "/media/services/family-matrimonial.jpg"
+  },
+  "fa-inheritance": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165749_f8e18175-36b5-4abe-b644-87a2a93e8b95.f0b62396edd5ebad9164be87ef9857da2813baa2e9d887b3a88e7cb5197d6e29.png",
+    "width": 1600,
+    "job": "f8e18175-36b5-4abe-b644-87a2a93e8b95",
+    "fallback": "/media/services/family-matrimonial.jpg"
+  },
+  "fa-aud-residents": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165747_e3dc55bc-e45a-46a0-abdb-216e5dfafa46.png",
+    "width": 1200,
+    "job": "e3dc55bc-e45a-46a0-abdb-216e5dfafa46",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "fa-aud-international": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165748_22540d33-aae8-4aa4-8296-c307aca4f4de.bd11a84c35182ce127306112d2b8c11f1748c4aed90163ca05a1231a7d12d0dd.png",
+    "width": 1200,
+    "job": "22540d33-aae8-4aa4-8296-c307aca4f4de",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "de-hero": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165746_3399e42f-f536-43cd-bf58-db6d7509e788.a3b0d6ef8cfb8d81ac61741a3c7319713d3b174a1771b5664b8a92535beb8aeb.png",
+    "width": 1600,
+    "job": "3399e42f-f536-43cd-bf58-db6d7509e788",
+    "fallback": "/media/services/corporate-transactional.jpg"
+  },
+  "de-invoices": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165754_e1cee1db-ecd5-4a4b-bd15-29230104733d.5cb9a86e1e89e9a722099835cedd040a6016cc6a4f166182882c8335bb98c16b.png",
+    "width": 1600,
+    "job": "e1cee1db-ecd5-4a4b-bd15-29230104733d",
+    "fallback": "/media/services/corporate-transactional.jpg"
+  },
+  "de-notices": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165755_201cf64b-c66c-47a4-b2ff-a94c873334cc.png",
+    "width": 1600,
+    "job": "201cf64b-c66c-47a4-b2ff-a94c873334cc",
+    "fallback": "/media/services/corporate-transactional.jpg"
+  },
+  "de-banking": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165753_313dbada-9e22-4926-b72d-5045c8c07581.21dad4acfd488ee3db6adf9d7ad5c7049a63e4e03489f87216d28fdb72642917.png",
+    "width": 1600,
+    "job": "313dbada-9e22-4926-b72d-5045c8c07581",
+    "fallback": "/media/services/corporate-transactional.jpg"
+  },
+  "de-cheque": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165751_362a8033-e4d1-47ec-a933-d51b9a4a5132.bbfe304795902083101a34ddcdb681c40053cedb52ceac3c9d48475aaa891497.png",
+    "width": 1600,
+    "job": "362a8033-e4d1-47ec-a933-d51b9a4a5132",
+    "fallback": "/media/services/corporate-transactional.jpg"
+  },
+  "de-enforcement": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165752_4a1cc653-1deb-4ed9-8703-0c8bfe71e8f2.b2d1797ed787581be1c5764cab8a998e85dda7b07f059dc16d77120c8f584fe9.png",
+    "width": 1600,
+    "job": "4a1cc653-1deb-4ed9-8703-0c8bfe71e8f2",
+    "fallback": "/media/services/corporate-transactional.jpg"
+  },
+  "de-crossborder": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165752_15576c69-556d-44f3-a1cf-00d45315cc6a.d3a7843079413f49687b6847fd35f55292332c2a624ae8a5520774daf61922c0.png",
+    "width": 1600,
+    "job": "15576c69-556d-44f3-a1cf-00d45315cc6a",
+    "fallback": "/media/services/corporate-transactional.jpg"
+  },
+  "de-aud-owners": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165755_d4b64dd8-f03f-4a55-a023-53815aa50829.png",
+    "width": 1200,
+    "job": "d4b64dd8-f03f-4a55-a023-53815aa50829",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "de-aud-suppliers": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165753_35aa6de7-b357-4dfc-9d77-98002600f419.461a4fc40e0c196f2386aa55c35e193ed8611bc599e013b6393e650e41bef893.png",
+    "width": 1200,
+    "job": "35aa6de7-b357-4dfc-9d77-98002600f419",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "de-aud-banks": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165754_f0e4a9f8-2fa4-4cff-ac54-9f3c0278a3d1.0bd6dd9d3cce6913e6dd70503786e32f1256bceace79492a84da3daf0d927f15.png",
+    "width": 1200,
+    "job": "f0e4a9f8-2fa4-4cff-ac54-9f3c0278a3d1",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "cr-investigations": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165751_f097876e-33b1-48c7-acf9-1208a2a7d57e.4d5b15c5d07435d81104d37c109f71109c65c1cf203b6dabdd59068e6c52fc49.png",
+    "width": 1600,
+    "job": "f097876e-33b1-48c7-acf9-1208a2a7d57e",
+    "fallback": "/media/home/courtroom.jpg"
+  },
+  "cr-fraud": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165755_3b9e2479-35bc-4755-aa3a-b424a622a798.879bc7a3a4b541ce1c1e7875c5dc6b34293067c47fa2c7171859da13ea5bd33a.png",
+    "width": 1200,
+    "job": "3b9e2479-35bc-4755-aa3a-b424a622a798",
+    "fallback": "/media/home/courtroom.jpg"
+  },
+  "cr-whitecollar": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165759_283735f6-55e0-433d-b1c6-8c8d80033e34.png",
+    "width": 1600,
+    "job": "283735f6-55e0-433d-b1c6-8c8d80033e34",
+    "fallback": "/media/home/courtroom.jpg"
+  },
+  "cr-cyber": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165801_3b25a7f6-f13a-44e3-bcf9-665101210279.png",
+    "width": 1600,
+    "job": "3b25a7f6-f13a-44e3-bcf9-665101210279",
+    "fallback": "/media/home/courtroom.jpg"
+  },
+  "cr-complaint": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165757_2adbddc9-6838-4aeb-b4c5-ed18bf45fd37.png",
+    "width": 1600,
+    "job": "2adbddc9-6838-4aeb-b4c5-ed18bf45fd37",
+    "fallback": "/media/home/courtroom.jpg"
+  },
+  "cr-court": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165802_e1404ce1-1f18-4613-a547-0951cd0dc1f7.747ca10cfb531a3f08f185734e182e79a51a69a28d751e9a1e81a6aad165b3a7.png",
+    "width": 1600,
+    "job": "e1404ce1-1f18-4613-a547-0951cd0dc1f7",
+    "fallback": "/media/home/courtroom.jpg"
+  },
+  "cr-appeals": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165758_e19ae850-596f-4ed8-8177-1921bb088d3e.9c57159ec8706dcd058873bb0980681d300b7317fb8d1c3ff23f74d748c89819.png",
+    "width": 1600,
+    "job": "e19ae850-596f-4ed8-8177-1921bb088d3e",
+    "fallback": "/media/home/courtroom.jpg"
+  },
+  "cr-aud-individuals": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165802_e7051cf3-c29f-4f3e-9813-e70e7840588f.png",
+    "width": 1200,
+    "job": "e7051cf3-c29f-4f3e-9813-e70e7840588f",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "cr-aud-owners": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165758_d0ec8008-15ca-4c16-8bc5-72b086708a75.png",
+    "width": 1200,
+    "job": "d0ec8008-15ca-4c16-8bc5-72b086708a75",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "cr-aud-executives": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165758_0d977aa6-3901-4bb1-ac37-7e958b2208a6.png",
+    "width": 1200,
+    "job": "0d977aa6-3901-4bb1-ac37-7e958b2208a6",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "fa-aud-expats": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165746_acded9b6-bc30-4f6e-a895-b5e596adabd4.png",
+    "width": 1200,
+    "job": "acded9b6-bc30-4f6e-a895-b5e596adabd4",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "de-aud-investors": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165752_4c2a4c1c-a43d-4a39-9d50-b47163000516.png",
+    "width": 1200,
+    "job": "4c2a4c1c-a43d-4a39-9d50-b47163000516",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "de-commercial": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_349ZB2uHDmCNgu5MLa7Js5UlqiL/hf_20261217_165745_1dd38ad3-00c8-493d-b1b8-9a0a3fefedb2.png",
+    "width": 1600,
+    "job": "1dd38ad3-00c8-493d-b1b8-9a0a3fefedb2",
+    "fallback": "/media/services/corporate-transactional.jpg"
+  },
+  "fa-aud-parents": {
+    "url": "",
+    "width": 1200,
+    "job": "889a83c3-a3c3-465e-8823-80a0227e6846",
+    "fallback": "/media/home/lawyer-client.jpg"
+  },
+  "cr-aud-expats": {
+    "url": "",
+    "width": 1200,
+    "job": "45738f2e-dc1f-4493-b2bd-183c018d3d55",
+    "fallback": "/media/home/lawyer-client.jpg"
+  }
+}
