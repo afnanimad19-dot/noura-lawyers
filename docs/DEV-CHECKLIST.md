@@ -6,7 +6,7 @@ Updated: 2026-12-17. Repo: https://github.com/afnanimad19-dot/noura-lawyers (bra
 - [x] Phase 1 — technical audit of the compiled build and Vercel project (`AUDIT-AND-PLAN.md`)
 - [x] Phase 2 — four landing pages: `/real-estate-lawyers-dubai`, `/family-divorce-lawyers-dubai`, `/debt-recovery-lawyers-dubai`, `/criminal-lawyers-dubai`
 - [x] Phase 3 — existing visual identity reproduced (black `#050505`, gold `#C9A86A`, Instrument Serif + Barlow, glass cards, grain overlay, reveal animations with reduced-motion fallback)
-- [x] Phase 4 — reusable template: header, hero + above-the-fold form, CTAs (consult / call / WhatsApp), trust bar, intro, service cards, who we assist, why Noura, process, team, FAQ, final CTA, footer, privacy notice + disclaimer, mobile sticky bar
+- [x] Phase 4 — reusable template: minimal header (logo, phone, CTA), colour hero + compact two-column form, CTAs (consult / call / WhatsApp), counters, overview, photo bento service cards, audience strip, why Noura, scroll timeline, FAQ, final CTA + form, footer, privacy notice + disclaimer, mobile sticky bar. Team section removed at client request (not in brief).
 - [x] Phase 5/6 — keyword-led copy per page (meta title/description, H1, H2s, intro, services, FAQs, alt text). No prices, success rates, awards or outcome promises
 - [x] Phase 7 — real form pipeline: client + server validation, loading/success/error states, honeypot, time-to-submit check, per-IP rate limit, optional Turnstile, Resend email + optional webhook delivery. Success is shown only after delivery. Secrets server-side only
 - [x] Phase 8 — centralised tracking (`src/scripts/tracking.ts`): `lead_submit_success`, `click_call`, `click_whatsapp`, `click_email`, `cta_click`; deduplicated per page; UTM + gclid/gbraid/wbraid captured first-party and attached to the lead only; no PII to dataLayer; GTM/GA4/Ads IDs configurable via env
@@ -47,7 +47,7 @@ Updated: 2026-12-17. Repo: https://github.com/afnanimad19-dot/noura-lawyers (bra
 - Production build: `astro build` completes in ~2 s locally and ~15 s on Vercel with no errors.
 
 ## Deployment status
-- Production: https://noura-lawyers.vercel.app — `dpl_DxKTAKsq9itsgE8DLnCrNq7k1dZS` (commit `e57fe25`, released 2026-12-17 after preview approval; includes the existing-site services update). Earlier release `dpl_5mBUH31qhfGPA6fiNau2Zybf2Qda` (landing pages only) available for rollback. Verified live: `/about` 200, landing pages 200, `/api/lead` responding, sitemap served. Previous production `dpl_A9urhxkEhAVEHM5jxRpMuYsXdqe7` remains available for instant rollback.
+- Production: https://noura-lawyers.vercel.app — `dpl_CY1WATEpxQC7p8eGXTEEKHa6YTQD` (commit `288f4bf`, released 2026-12-17 after preview approval): cinematic Avelon-style redesign in colour, 59 Higgsfield-generated scenes fetched at build time (`scripts/fetch-generated.mjs`), two-column forms, Lucide icons, no menu, no team section. Vercel builds `main` to production automatically from GitHub. Earlier release `dpl_5mBUH31qhfGPA6fiNau2Zybf2Qda` (landing pages only) available for rollback. Verified live: `/about` 200, landing pages 200, `/api/lead` responding, sitemap served. Previous production `dpl_A9urhxkEhAVEHM5jxRpMuYsXdqe7` remains available for instant rollback.
 - Preview: https://noura-lawyers-51uxgpcqr-virgoteam.vercel.app (behind Vercel Authentication; log in to the virgoteam Vercel account to view, or generate a share link from the deployment page).
 
 ## Required credentials (set in Vercel → Project → Settings → Environment Variables)
