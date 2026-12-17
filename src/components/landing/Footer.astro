@@ -1,0 +1,48 @@
+---
+import { firm, siteNav, landingNav, disclaimer } from '../../content/landing/shared';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="relative border-t border-white/10 bg-ink">
+  <div class="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <img src={firm.logo} alt="Noura Lawyers" class="h-10 w-auto" width="160" height="40" loading="lazy" decoding="async" />
+        <p class="mt-5 max-w-sm font-body text-sm leading-relaxed text-white/60">A leading Dubai law firm with an embedded culture of collaboration, helping clients make the right decisions at the right time.</p>
+        <p class="mt-4 font-heading text-lg italic text-gold/80">Abogados · Economistas · Consultores</p>
+      </div>
+      <div class="md:col-span-2">
+        <h2 class="font-body text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Main site</h2>
+        <ul class="mt-4 space-y-2.5">
+          {siteNav.map((n) => <li><a href={n.href} class="font-body text-sm text-white/75 transition-colors hover:text-gold">{n.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="md:col-span-2">
+        <h2 class="font-body text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Legal services</h2>
+        <ul class="mt-4 space-y-2.5">
+          {landingNav.map((n) => <li><a href={n.href} class="font-body text-sm text-white/75 transition-colors hover:text-gold">{n.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="md:col-span-3">
+        <h2 class="font-body text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Contact</h2>
+        <address class="mt-4 space-y-3 font-body text-sm not-italic text-white/75">
+          <p class="flex gap-2.5"><Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-gold" /><span>{firm.address.street}, {firm.address.area},<br />{firm.address.poBox}, {firm.address.city}, UAE</span></p>
+          <p class="flex gap-2.5"><Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-gold" /><a href={`tel:${firm.phoneE164}`} data-track="call" class="hover:text-gold">{firm.phoneDisplay}</a></p>
+          <p class="flex gap-2.5"><Icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-gold" /><a href={`mailto:${firm.email}`} data-track="email" class="hover:text-gold">{firm.email}</a></p>
+        </address>
+      </div>
+    </div>
+
+    <div class="mt-14 grid gap-6 border-t border-white/10 pt-8 md:grid-cols-2" id="legal">
+      <div>
+        <h2 class="font-body text-xs font-semibold uppercase tracking-[0.2em] text-gold/80">Privacy notice</h2>
+        <p class="mt-2 font-body text-xs leading-relaxed text-white/50">{disclaimer.privacy}</p>
+      </div>
+      <div>
+        <h2 class="font-body text-xs font-semibold uppercase tracking-[0.2em] text-gold/80">Legal disclaimer</h2>
+        <p class="mt-2 font-body text-xs leading-relaxed text-white/50">{disclaimer.legal}</p>
+      </div>
+    </div>
+    <p class="mt-8 font-body text-xs text-white/40">© {year} {firm.legalName}. All rights reserved.</p>
+  </div>
+</footer>

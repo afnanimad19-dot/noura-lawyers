@@ -1,0 +1,11 @@
+---
+import type { LandingContent } from '../../content/landing/types';
+import Section from './Section.astro';
+interface Props { content: LandingContent }
+const { content: c } = Astro.props;
+---
+<Section eyebrow="Overview" heading={c.intro.heading} id="overview">
+  <div class="reveal mt-8 grid gap-6 md:grid-cols-2 md:gap-10">
+    {c.intro.paras.map((p) => <p class="font-body text-base leading-relaxed text-white/70 md:text-lg">{p}</p>)}
+  </div>
+</Section>

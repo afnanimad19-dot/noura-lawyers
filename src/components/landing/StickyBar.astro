@@ -1,0 +1,14 @@
+---
+import { firm } from '../../content/landing/shared';
+import Icon from './Icon.astro';
+interface Props { cta: string }
+const { cta } = Astro.props;
+const waHref = firm.whatsapp ? `https://wa.me/${firm.whatsapp}` : null;
+---
+<div class="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-ink/90 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md lg:hidden" role="region" aria-label="Quick contact">
+  <div class="mx-auto flex max-w-lg items-stretch gap-2">
+    <a href={`tel:${firm.phoneE164}`} data-track="call" class="btn btn-outline flex-1 px-3 py-3 text-sm" aria-label={`Call ${firm.phoneDisplay}`}><Icon name="phone" class="h-4 w-4 text-gold" /> Call</a>
+    {waHref && <a href={waHref} data-track="whatsapp" target="_blank" rel="noopener" class="btn btn-whatsapp flex-1 px-3 py-3 text-sm"><Icon name="whatsapp" class="h-4 w-4" /> WhatsApp</a>}
+    <a href="#consultation" class="btn btn-gold flex-[1.4] px-3 py-3 text-sm" data-track="cta-sticky">Book Consultation</a>
+  </div>
+</div>

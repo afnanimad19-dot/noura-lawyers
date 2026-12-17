@@ -1,0 +1,19 @@
+---
+import type { LandingContent } from '../../content/landing/types';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+interface Props { content: LandingContent }
+const { content: c } = Astro.props;
+---
+<Section eyebrow="Who we assist" heading={c.audiences.heading} intro={c.audiences.intro} id="who-we-assist">
+  <ul class="mt-10 grid gap-x-10 gap-y-6 md:grid-cols-2">
+    {c.audiences.items.map((a) => (
+      <li class="reveal flex gap-4 border-l border-gold/40 pl-5">
+        <div>
+          <h3 class="font-heading text-2xl text-white">{a.title}</h3>
+          <p class="mt-2 font-body text-sm leading-relaxed text-white/65">{a.body}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Section>

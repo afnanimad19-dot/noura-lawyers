@@ -1,0 +1,20 @@
+---
+import { firm } from '../../content/landing/shared';
+import Icon from './Icon.astro';
+const items = [
+  { icon: 'pin', title: 'Business Bay, Dubai', body: 'The Oberoi Centre' },
+  { icon: 'court', title: 'Rights of audience', body: 'Before all UAE courts' },
+  { icon: 'clock', title: `Established ${firm.est}`, body: 'Emirati-founded firm' },
+  { icon: 'lock', title: 'Confidential', body: 'Every enquiry, from first contact' },
+] as const;
+---
+<div class="border-y border-white/10 bg-white/[0.02]">
+  <ul class="mx-auto grid max-w-7xl grid-cols-2 divide-white/10 px-5 md:grid-cols-4 md:divide-x md:px-8">
+    {items.map((i) => (
+      <li class="flex items-center gap-3 py-5 md:justify-center md:py-6">
+        <span class="text-gold"><Icon name={i.icon} class="h-6 w-6" /></span>
+        <div><p class="font-body text-sm font-medium text-white">{i.title}</p><p class="font-body text-xs text-white/55">{i.body}</p></div>
+      </li>
+    ))}
+  </ul>
+</div>

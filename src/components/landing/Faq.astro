@@ -1,0 +1,29 @@
+---
+import type { LandingContent } from '../../content/landing/types';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+interface Props { content: LandingContent }
+const { content: c } = Astro.props;
+---
+<Section eyebrow="Frequently asked questions" heading={c.faqs.heading} id="faq" narrow>
+  <div class="mt-10 grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      {c.faqs.items.map((f, i) => (
+        <details class="faq reveal group border-b border-white/10 py-5" open={i === 0}>
+          <summary class="flex items-start justify-between gap-6 text-left">
+            <h3 class="font-heading text-xl leading-snug text-white md:text-2xl">{f.q}</h3>
+            <span class="faq-icon mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold"><Icon name="plus" class="h-3.5 w-3.5" /></span>
+          </summary>
+          <p class="mt-3 max-w-2xl font-body text-sm leading-relaxed text-white/65 md:text-base">{f.a}</p>
+        </details>
+      ))}
+    </div>
+    <aside class="reveal lg:col-span-4">
+      <div class="glass sticky top-28 rounded-2xl p-6">
+        <p class="eyebrow">Still have questions?</p>
+        <p class="mt-3 font-heading text-2xl leading-tight text-white">Speak to a lawyer about your specific situation.</p>
+        <a href="#consultation" class="btn btn-gold mt-5 w-full" data-track="cta-faq">{c.hero.primaryCta}</a>
+      </div>
+    </aside>
+  </div>
+</Section>

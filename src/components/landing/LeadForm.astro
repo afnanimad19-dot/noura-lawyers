@@ -1,0 +1,124 @@
+---
+import type { LandingContent } from '../../content/landing/types';
+import { firm, contactMethods, countryCodes } from '../../content/landing/shared';
+import Icon from './Icon.astro';
+interface Props { content: LandingContent; id?: string; compact?: boolean }
+const { content: c, id = 'consultation', compact = false } = Astro.props;
+const uid = id;
+const hasWa = !!firm.whatsapp;
+const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+<div class="glass-strong rounded-3xl p-6 md:p-8" id={id}>
+  <div class="mb-6">
+    <p class="eyebrow">Consultation request</p>
+    <h2 class="mt-2 font-heading text-3xl leading-tight text-white md:text-[2rem]">{c.hero.formHeading}</h2>
+    <p class="mt-2 font-body text-sm leading-relaxed text-white/60">{c.hero.formNote}</p>
+  </div>
+
+  <form class="lead-form space-y-4" method="post" action="/api/lead" novalidate data-service={c.serviceValue} data-campaign={c.campaign} aria-describedby={`${uid}-privacy`}>
+    <input type="hidden" name="service" value={c.serviceValue} />
+    <input type="hidden" name="page" value={c.slug} />
+    <input type="hidden" name="attribution" value="" data-attribution />
+    <input type="hidden" name="ts" value="" data-ts />
+    <!-- Honeypot: hidden from humans, bots tend to fill it -->
+    <div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+      <label for={`${uid}-website`}>Website</label>
+      <input id={`${uid}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div>
+      <label class="field-label" for={`${uid}-name`}>Full name <span class="text-gold">*</span></label>
+      <input class="field" id={`${uid}-name`} name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Your full name" />
+      <p class="field-error" data-error-for="name" hidden></p>
+    </div>
+
+    <div>
+      <label class="field-label" for={`${uid}-phone`}>Phone number <span class="text-gold">*</span></label>
+      <div class="grid grid-cols-[7.5rem_1fr] gap-2">
+        <select class="field" name="dial" aria-label="Country code" autocomplete="tel-country-code">
+          {countryCodes.map(([code, label]) => <option value={code} selected={code === '+971'}>{label}</option>)}
+        </select>
+        <input class="field" id={`${uid}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" placeholder="50 123 4567" />
+      </div>
+      <p class="field-error" data-error-for="phone" hidden></p>
+    </div>
+
+    <div>
+      <label class="field-label" for={`${uid}-email`}>Email address <span class="text-gold">*</span></label>
+      <input class="field" id={`${uid}-email`} name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com" />
+      <p class="field-error" data-error-for="email" hidden></p>
+    </div>
+
+    {c.extraFields === 'debt' && (
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="field-label" for={`${uid}-company`}>Company name <span class="text-white/40">(optional)</span></label>
+          <input class="field" id={`${uid}-company`} name="company" type="text" autocomplete="organization" maxlength="120" placeholder="Your company" />
+        </div>
+        <div>
+          <label class="field-label" for={`${uid}-amount`}>Outstanding amount <span class="text-white/40">(optional)</span></label>
+          <select class="field" id={`${uid}-amount`} name="amount">
+            <option value="">Select a range</option>
+            <option value="under-100k">Under AED 100,000</option>
+            <option value="100k-500k">AED 100,000 – 500,000</option>
+            <option value="500k-1m">AED 500,000 – 1 million</option>
+            <option value="1m-5m">AED 1 – 5 million</option>
+            <option value="over-5m">Over AED 5 million</option>
+          </select>
+        </div>
+      </div>
+    )}
+
+    <div>
+      <label class="field-label" for={`${uid}-service`}>Legal service</label>
+      <input class="field opacity-80" id={`${uid}-service`} type="text" value={c.serviceValue} readonly aria-readonly="true" />
+    </div>
+
+    <fieldset>
+      <legend class="field-label">Preferred contact method <span class="text-gold">*</span></legend>
+      <div class="grid grid-cols-3 gap-2" role="radiogroup">
+        {contactMethods.filter((m) => m.value !== 'whatsapp' || hasWa).map((m, i) => (
+          <label class="cursor-pointer">
+            <input type="radio" name="contact" value={m.value} class="peer sr-only" required checked={i === 0} />
+            <span class="block rounded-xl border border-white/14 bg-white/5 px-3 py-2.5 text-center font-body text-sm text-white/80 transition peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-gold peer-focus-visible:ring-2 peer-focus-visible:ring-gold">{m.label}</span>
+          </label>
+        ))}
+      </div>
+      <p class="field-error" data-error-for="contact" hidden></p>
+    </fieldset>
+
+    {!compact && (
+      <div>
+        <label class="field-label" for={`${uid}-message`}>Brief summary <span class="text-white/40">(optional, no confidential details)</span></label>
+        <textarea class="field resize-none" id={`${uid}-message`} name="message" rows="3" maxlength="500" placeholder="A sentence or two about what you need help with"></textarea>
+      </div>
+    )}
+
+    <div>
+      <label class="flex cursor-pointer items-start gap-3">
+        <input type="checkbox" name="consent" value="yes" required class="mt-1 h-4 w-4 shrink-0 cursor-pointer appearance-none rounded border border-white/30 bg-white/5 checked:border-gold checked:bg-gold focus-visible:ring-2 focus-visible:ring-gold" />
+        <span class="font-body text-xs leading-relaxed text-white/60" id={`${uid}-privacy`}>I agree to Noura Lawyers contacting me about this enquiry and to my details being handled as described in the <a href="#legal" class="text-gold underline-offset-2 hover:underline">privacy notice</a>. <span class="text-gold">*</span></span>
+      </label>
+      <p class="field-error" data-error-for="consent" hidden></p>
+    </div>
+
+    {TURNSTILE_SITE_KEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="dark" data-size="flexible"></div>}
+
+    <button type="submit" class="btn btn-gold w-full py-4 text-base" data-track="cta-form">
+      <span data-label>{c.hero.primaryCta}</span>
+      <span data-spinner hidden class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink"></span>
+      <Icon name="arrow" class="h-4 w-4" />
+    </button>
+
+    <p class="form-status font-body text-sm" role="status" aria-live="polite" hidden></p>
+    <p class="flex items-center justify-center gap-2 font-body text-xs text-white/45"><Icon name="lock" class="h-3.5 w-3.5 text-gold/70" /> Confidential. Your details are only used to respond to you.</p>
+  </form>
+
+  <div class="form-success hidden" role="status" aria-live="polite">
+    <div class="flex flex-col items-center py-8 text-center">
+      <span class="flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold"><Icon name="check" class="h-7 w-7" /></span>
+      <h3 class="mt-5 font-heading text-3xl text-white">Thank you. Your request has been received.</h3>
+      <p class="mt-3 max-w-sm font-body text-sm leading-relaxed text-white/65">A member of the Noura Lawyers team will contact you through your preferred channel. If your matter is urgent, call us on <a href={`tel:${firm.phoneE164}`} data-track="call" class="text-gold">{firm.phoneDisplay}</a>.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,143 @@
+---
+import '../styles/landing.css';
+import type { LandingContent } from '../content/landing/types';
+import { firm } from '../content/landing/shared';
+import Header from '../components/landing/Header.astro';
+import Footer from '../components/landing/Footer.astro';
+import StickyBar from '../components/landing/StickyBar.astro';
+
+interface Props { content: LandingContent }
+const { content: c } = Astro.props;
+
+const site = (Astro.site?.toString() || 'https://noura-lawyers.vercel.app').replace(/\/$/, '');
+const canonical = `${site}/${c.slug}`;
+const ogImage = `${site}${c.meta.ogImage}`;
+
+const GTM_ID = import.meta.env.PUBLIC_GTM_ID || '';
+const GA4_ID = import.meta.env.PUBLIC_GA4_ID || '';
+const ADS_ID = import.meta.env.PUBLIC_ADS_ID || '';
+const ADS_LABEL_LEAD = import.meta.env.PUBLIC_ADS_LABEL_LEAD || '';
+const ADS_LABEL_CALL = import.meta.env.PUBLIC_ADS_LABEL_CALL || '';
+const ADS_LABEL_WHATSAPP = import.meta.env.PUBLIC_ADS_LABEL_WHATSAPP || '';
+const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'LegalService',
+      '@id': `${site}/#organization`,
+      name: firm.name,
+      legalName: firm.legalName,
+      url: site,
+      logo: `${site}${firm.logo}`,
+      image: ogImage,
+      telephone: firm.phoneE164,
+      email: firm.email,
+      foundingDate: String(firm.est),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: firm.address.street,
+        addressLocality: firm.address.city,
+        addressRegion: firm.address.city,
+        postOfficeBoxNumber: firm.address.poBox.replace('P.O. Box ', ''),
+        addressCountry: firm.address.countryCode,
+      },
+      areaServed: [{ '@type': 'City', name: 'Dubai' }, { '@type': 'Country', name: 'United Arab Emirates' }],
+      founder: { '@type': 'Person', name: 'Noura Almaazmi' },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: c.meta.title,
+      description: c.meta.description,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': `${site}/#organization` },
+      primaryImageOfPage: ogImage,
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'Service',
+      '@id': `${canonical}#service`,
+      serviceType: c.serviceValue,
+      name: c.hero.h1,
+      provider: { '@id': `${site}/#organization` },
+      areaServed: { '@type': 'City', name: 'Dubai' },
+      description: c.meta.description,
+      url: canonical,
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: c.faqs.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{c.meta.title}</title>
+    <meta name="description" content={c.meta.description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#050505" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/media/logo.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={firm.name} />
+    <meta property="og:locale" content="en_AE" />
+    <meta property="og:title" content={c.meta.title} />
+    <meta property="og:description" content={c.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={c.hero.image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={c.meta.title} />
+    <meta name="twitter:description" content={c.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href={c.hero.image.src} fetchpriority="high" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <script is:inline define:vars={{ cfg: { gtm: GTM_ID, ga4: GA4_ID, ads: ADS_ID, labels: { lead: ADS_LABEL_LEAD, call: ADS_LABEL_CALL, whatsapp: ADS_LABEL_WHATSAPP }, campaign: c.campaign, service: c.serviceValue, turnstile: TURNSTILE_SITE_KEY } }}>
+      window.__NL_CFG = cfg;
+      window.dataLayer = window.dataLayer || [];
+      if (cfg.gtm) {
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',cfg.gtm);
+      } else if (cfg.ga4 || cfg.ads) {
+        var gs = document.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + (cfg.ga4 || cfg.ads); document.head.appendChild(gs);
+        window.gtag = function(){ window.dataLayer.push(arguments); };
+        gtag('js', new Date());
+        if (cfg.ga4) gtag('config', cfg.ga4, { anonymize_ip: true, allow_ad_personalization_signals: false });
+        if (cfg.ads) gtag('config', cfg.ads, { allow_ad_personalization_signals: false });
+      }
+    </script>
+  </head>
+  <body class="min-h-screen bg-ink text-white antialiased">
+    {GTM_ID && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden" title="gtm"></iframe></noscript>}
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <Header cta={c.hero.primaryCta} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <StickyBar cta={c.hero.primaryCta} />
+    <script>
+      import '../scripts/attribution';
+      import '../scripts/tracking';
+      import '../scripts/reveal';
+      import '../scripts/form';
+    </script>
+  </body>
+</html>

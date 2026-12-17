@@ -1,0 +1,26 @@
+---
+import type { LandingContent } from '../../content/landing/types';
+import { lawyers } from '../../content/landing/shared';
+import Section from './Section.astro';
+interface Props { content: LandingContent }
+const { content: c } = Astro.props;
+const team = c.lawyers.ids.map((id) => lawyers.find((l) => l.id === id)).filter(Boolean) as typeof lawyers;
+const initials = (n: string) => n.replace(/^(Ms\.|Mr\.|Eng\.|Dr\.)\s+/, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
+---
+{team.length > 0 && (
+  <Section eyebrow="Your legal team" heading={c.lawyers.heading} intro={c.lawyers.intro} id="team" class="bg-white/[0.015]">
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {team.map((l) => (
+        <li class="reveal glass flex items-center gap-5 rounded-2xl p-5">
+          <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10 font-heading text-2xl text-gold" aria-hidden="true">{initials(l.name)}</span>
+          <div>
+            <h3 class="font-heading text-2xl leading-tight text-white">{l.name}</h3>
+            <p class="mt-1 font-body text-xs font-medium uppercase tracking-wider text-gold/80">{l.role}</p>
+            <p class="mt-1.5 font-body text-sm text-white/60">{l.focus}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="reveal mt-6 font-body text-xs text-white/40">Team members as listed on our <a href="/experts" class="text-gold/80 hover:text-gold">Our Experts</a> page. Allocation to your matter depends on its nature and the availability of the team.</p>
+  </Section>
+)}

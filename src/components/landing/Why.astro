@@ -1,0 +1,29 @@
+---
+import type { LandingContent } from '../../content/landing/types';
+import { whyDefaults } from '../../content/landing/shared';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+interface Props { content: LandingContent; image: { src: string; alt: string } }
+const { content: c, image } = Astro.props;
+const items = c.why.items.length ? c.why.items : whyDefaults;
+---
+<Section eyebrow="Why Noura Lawyers" heading={c.why.heading} id="why-us" class="bg-white/[0.015]">
+  <div class="mt-10 grid gap-10 lg:grid-cols-12">
+    <div class="reveal order-2 lg:order-1 lg:col-span-5">
+      <div class="relative overflow-hidden rounded-3xl">
+        <img src={image.src} alt={image.alt} class="aspect-[4/5] w-full object-cover" width="800" height="1000" loading="lazy" decoding="async" />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent"></div>
+        <p class="absolute bottom-6 left-6 right-6 font-heading text-2xl italic leading-tight text-white">A firm where rigour meets genuine care.</p>
+      </div>
+    </div>
+    <ul class="order-1 grid gap-6 sm:grid-cols-2 lg:order-2 lg:col-span-7">
+      {items.map((w) => (
+        <li class="reveal">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 text-gold"><Icon name="check" class="h-4 w-4" /></span>
+          <h3 class="mt-4 font-heading text-2xl leading-tight text-white">{w.title}</h3>
+          <p class="mt-2 font-body text-sm leading-relaxed text-white/65">{w.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
