@@ -1,12 +1,15 @@
 # Paste this whole message into Claude chat (claude.ai) with the Higgsfield connector enabled
 
-Use the Higgsfield connector to generate 59 images with the Unlimited option ON, so no credits are spent. Use the model Seedream 5.0 Lite if Unlimited allows it; if Higgsfield says Unlimited is not supported for Lite, use Seedream 5.0 Pro instead. If Unlimited is refused for any reason, stop and tell me; do not spend credits.
+Generate the 59 images below with the Higgsfield connector using my plan's UNLIMITED generations only. Rules, in order of priority:
 
-Submit them with generate_image_batch in groups of 12, quality basic, and wait for all to finish. Important: begin every prompt with its slot code exactly as written below (for example "Slot re-hero —") so the images can be matched later. Each prompt ends with this style note:
-
-"Editorial photograph in rich natural colour, Dubai setting, warm natural light, 35mm, shallow depth of field, premium and restrained, subtle film grain, no text, no logos, no watermarks. Real-looking professionals and clients, natural faces."
-
-When all are complete, reply with one line per image: slot code, job id, result URL.
+1. Unlimited must be ON for every single generation (the use_unlim option set to true). Never generate on credits. Never pass use_credits or use_free_gens.
+2. Before the first batch, run a cost estimate with Unlimited on and confirm it reports zero credits. If it does not, stop and tell me.
+3. Use Seedream 5.0 Lite with Unlimited on. If Higgsfield replies that Unlimited is not supported for Seedream 5.0 Lite, switch to Seedream 5.0 Pro (which is on the Unlimited list) and keep Unlimited on. Do not use any other model.
+4. If Higgsfield refuses Unlimited for any reason at any point, stop immediately and tell me the exact message. Do not fall back to credits.
+5. Submit with generate_image_batch in groups of 12, quality basic, aspect ratio as given per slot, then wait with jobs_wait until every job is finished. Resubmit any job that fails, still with Unlimited on.
+6. Every prompt must begin with its slot code exactly as written below (for example "Slot re-hero —"), followed by the scene, and end with this style note:
+   "Editorial photograph in rich natural colour, Dubai setting, warm natural light, 35mm, shallow depth of field, premium and restrained, subtle film grain, no text, no logos, no watermarks. Real-looking professionals and clients, natural faces."
+7. When all 59 are complete, show them in one gallery and reply with one line per image: slot code, job id, result URL, and confirm the total credits spent was zero.
 
 1. Slot re-hero — aspect 16:9 — A property lawyer in a navy suit shows a couple the plans of a Dubai apartment tower at a glass-walled office table, the Burj Khalifa skyline behind at golden hour.
 2. Slot re-offplan — aspect 16:9 — A worried young couple stands at the fence of a stalled Dubai off-plan construction site, holding a brochure and looking up at the unfinished tower.
