@@ -57,5 +57,5 @@ const io = new IntersectionObserver((entries) => {
     if (el.dataset.count !== undefined) animateCount(el);
     io.unobserve(el);
   }
-}, { threshold: 0.2 });
+}, { threshold: 0.08, rootMargin: '0px 0px -2% 0px' });
 document.querySelectorAll<HTMLElement>('.words, .reveal-img, [data-count]').forEach((el) => io.observe(el));

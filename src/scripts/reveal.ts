@@ -5,6 +5,6 @@ if (reduce || !('IntersectionObserver' in window)) {
 } else {
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
-  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+  }, { threshold: 0.05, rootMargin: '0px 0px -2% 0px' });
   els.forEach((el) => io.observe(el));
 }

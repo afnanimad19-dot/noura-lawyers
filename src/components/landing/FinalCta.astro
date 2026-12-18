@@ -3,14 +3,16 @@ import type { LandingContent } from '../../content/landing/types';
 import { firm } from '../../content/landing/shared';
 import Icon from './Icon.astro';
 import LeadForm from './LeadForm.astro';
+import { picture } from '../../lib/img';
 interface Props { content: LandingContent }
 const { content: c } = Astro.props;
 const waHref = firm.whatsapp ? `https://wa.me/${firm.whatsapp}` : null;
 const bg = c.media?.finalCta || { src: '/media/practice-poster.webp', alt: '' };
+const bgPic = picture(bg.src, '100vw');
 ---
 <section class="relative isolate overflow-hidden px-5 py-20 md:px-10 md:py-28" id="final-cta">
   <div class="absolute inset-0 -z-10">
-    <img src={bg.src} alt="" class="h-full w-full object-cover opacity-40" loading="lazy" decoding="async" width="1920" height="1080" />
+    <img src={bgPic.src} srcset={bgPic.srcset} sizes={bgPic.sizes} alt="" class="h-full w-full object-cover opacity-40" width={bgPic.width ?? 1920} height={bgPic.height ?? 1080} loading="lazy" decoding="async" fetchpriority="low" />
     <div class="absolute inset-0 bg-gradient-to-b from-ink via-ink/70 to-ink"></div>
   </div>
   <div class="mx-auto grid max-w-[90rem] gap-12 lg:grid-cols-12 lg:items-center">

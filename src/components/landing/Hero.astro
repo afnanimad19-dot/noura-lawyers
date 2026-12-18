@@ -3,17 +3,19 @@ import type { LandingContent } from '../../content/landing/types';
 import { firm } from '../../content/landing/shared';
 import Icon from './Icon.astro';
 import LeadForm from './LeadForm.astro';
+import { picture } from '../../lib/img';
 interface Props { content: LandingContent }
 const { content: c } = Astro.props;
 const waHref = firm.whatsapp ? `https://wa.me/${firm.whatsapp}?text=${encodeURIComponent(`Hello Noura Lawyers, I would like to enquire about ${c.serviceValue.toLowerCase()}.`)}` : null;
-const video = c.media?.heroVideo; const poster = c.media?.heroPoster || c.hero.image.src;
+const hero = picture(c.hero.image.src, '100vw');
+const video = c.media?.heroVideo; const poster = picture(c.media?.heroPoster || c.hero.image.src, '100vw').src;
 ---
 <section class="relative isolate min-h-[100svh] overflow-hidden" data-parallax>
   <div class="absolute inset-0 -z-10">
     {video ? (
       <video class="plx h-full w-full scale-105 object-cover" data-depth="14" src={video} poster={poster} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
     ) : (
-      <img src={c.hero.image.src} alt="" class="plx h-full w-full scale-105 object-cover object-center" data-depth="14" width="1920" height="1080" fetchpriority="high" decoding="async" />
+      <img src={hero.src} srcset={hero.srcset} sizes={hero.sizes} alt="" class="plx h-full w-full scale-105 object-cover object-center" data-depth="14" width={hero.width ?? 1920} height={hero.height ?? 1080} fetchpriority="high" decoding="async" />
     )}
     <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/30 to-ink/95"></div>
     <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink to-transparent"></div>

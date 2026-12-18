@@ -1,5 +1,6 @@
 ---
 import type { LandingContent } from '../../content/landing/types';
+import { picture } from '../../lib/img';
 interface Props { content: LandingContent }
 const { content: c } = Astro.props;
 ---
@@ -14,7 +15,7 @@ const { content: c } = Astro.props;
       {c.audiences.items.map((a, i) => (
         <li class="reveal zoom-card group relative overflow-hidden rounded-2xl" style={`transition-delay:${i * 80}ms`}>
           <div class="aspect-[3/4]">
-            {a.image && <img src={a.image.src} alt={a.image.alt} class="h-full w-full object-cover" loading="lazy" decoding="async" width="700" height="930" />}
+            {a.image && <img {...picture(a.image.src, '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw')} alt={a.image.alt} class="h-full w-full object-cover" loading="lazy" decoding="async" />}
           </div>
           <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent"></div>
           <div class="absolute inset-x-0 bottom-0 p-5">

@@ -6,13 +6,15 @@ import Header from '../components/landing/Header.astro';
 import Footer from '../components/landing/Footer.astro';
 import StickyBar from '../components/landing/StickyBar.astro';
 import WhatsAppFab from '../components/landing/WhatsAppFab.astro';
+import { picture } from '../lib/img';
 
 interface Props { content: LandingContent }
 const { content: c } = Astro.props;
 
 const site = (Astro.site?.toString() || 'https://noura-lawyers.vercel.app').replace(/\/$/, '');
 const canonical = `${site}/${c.slug}`;
-const ogImage = `${site}${c.meta.ogImage}`;
+const heroPic = picture(c.hero.image.src, '100vw');
+const ogImage = `${site}${picture(c.meta.ogImage, '100vw').src}`;
 
 const GTM_ID = import.meta.env.PUBLIC_GTM_ID || '';
 const GA4_ID = import.meta.env.PUBLIC_GA4_ID || '';
@@ -105,7 +107,8 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" href={c.hero.image.src} fetchpriority="high" />
+    <link rel="preload" as="image" href={heroPic.src} imagesrcset={heroPic.srcset} imagesizes={heroPic.sizes} fetchpriority="high" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
