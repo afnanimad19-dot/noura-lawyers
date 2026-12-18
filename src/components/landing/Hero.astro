@@ -10,7 +10,7 @@ const waHref = firm.whatsapp ? `https://wa.me/${firm.whatsapp}?text=${encodeURIC
 const hero = picture(c.hero.image.src, '100vw');
 const video = c.media?.heroVideo; const poster = picture(c.media?.heroPoster || c.hero.image.src, '100vw').src;
 ---
-<section class="relative isolate min-h-[100svh] overflow-hidden" data-parallax>
+<section class="relative isolate min-h-[100svh] overflow-clip" data-parallax>
   <div class="absolute inset-0 -z-10">
     {video ? (
       <video class="plx h-full w-full scale-105 object-cover" data-depth="14" src={video} poster={poster} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>

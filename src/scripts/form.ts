@@ -88,9 +88,29 @@ document.querySelectorAll<HTMLFormElement>('form.lead-form').forEach((form) => {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         track('lead_submit_success', { location: form.closest('section')?.id || 'form' });
-        form.hidden = true;
         const ok = form.parentElement?.querySelector<HTMLElement>('.form-success');
-        if (ok) { ok.classList.remove('hidden'); ok.focus?.(); ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        const card = form.closest<HTMLElement>('[data-form-card]');
+        const cardHeight = card?.offsetHeight || 0;
+        form.hidden = true;
+        card?.querySelector<HTMLElement>('[data-form-head]')?.setAttribute('hidden', '');
+        if (ok) {
+          const first = name.split(/\s+/)[0];
+          const nameEl = ok.querySelector<HTMLElement>('[data-success-name]');
+          if (nameEl && first) nameEl.textContent = `, ${first.charAt(0).toUpperCase()}${first.slice(1)}`;
+          const channel = String(fd.get('contact') || '');
+          const channelEl = ok.querySelector<HTMLElement>('[data-success-channel]');
+          const pretty = /^\+971\d{9}$/.test(phone) ? phone.replace(/^(\+971)(\d{2})(\d{3})(\d{4})$/, '$1 $2 $3 $4') : phone;
+          const channelText: Record<string, string> = { phone: `by phone on ${pretty}`, whatsapp: `on WhatsApp at ${pretty}`, email: `by email at ${email}` };
+          if (channelEl && channelText[channel]) channelEl.textContent = channelText[channel];
+          // Keep the card the same height on desktop so the hero does not jump; let it shrink on phones.
+          if (card && window.matchMedia('(min-width: 1024px)').matches) { card.style.minHeight = `${cardHeight}px`; card.style.display = 'flex'; card.style.flexDirection = 'column'; }
+          ok.classList.remove('hidden'); ok.style.display = 'flex';
+          // Scroll the window only (never an ancestor section): an overflow-hidden ancestor would scroll internally and leave a gap.
+          const anchor = card || ok;
+          const top = anchor.getBoundingClientRect().top + window.scrollY - 96;
+          if (anchor.getBoundingClientRect().top < 0 || anchor.getBoundingClientRect().top > window.innerHeight * 0.5) window.scrollTo({ top, behavior: 'smooth' });
+          ok.focus({ preventScroll: true });
+        }
         return;
       }
       const msg = data.code === 'NOT_CONFIGURED'
