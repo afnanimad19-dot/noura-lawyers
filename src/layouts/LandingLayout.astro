@@ -5,6 +5,7 @@ import { firm } from '../content/landing/shared';
 import Header from '../components/landing/Header.astro';
 import Footer from '../components/landing/Footer.astro';
 import StickyBar from '../components/landing/StickyBar.astro';
+import WhatsAppFab from '../components/landing/WhatsAppFab.astro';
 
 interface Props { content: LandingContent }
 const { content: c } = Astro.props;
@@ -133,6 +134,7 @@ const jsonLd = {
     </main>
     <Footer />
     <StickyBar cta={c.hero.primaryCta} />
+    <WhatsAppFab />
     <script>
       import '../scripts/attribution';
       import '../scripts/tracking';

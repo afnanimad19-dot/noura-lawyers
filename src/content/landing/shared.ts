@@ -1,18 +1,17 @@
 import type { Lawyer, WhyItem } from './types';
 
 /**
- * Firm facts. PROVISIONAL — taken from the existing website bundle.
- * Confirm before launch (see docs/DEV-CHECKLIST.md). Never invent a WhatsApp number:
- * leave `whatsapp` null until the client provides one; the WhatsApp CTA is hidden while null.
+ * Firm facts. Phone and WhatsApp number supplied by the client on 2026-12-18.
+ * Email and address are from the existing website; confirm before launch (see docs/DEV-CHECKLIST.md).
  */
 export const firm = {
   name: 'Noura Lawyers',
   legalName: 'Noura Almaazmi Advocates & Legal Consultancy',
   tagline: 'Advocates & Legal Consultancy, Dubai',
-  phoneE164: '+97142413555',
-  phoneDisplay: '+971 4 241 3555',
+  phoneE164: '+971523392113',
+  phoneDisplay: '+971 52 339 2113',
   email: 'info@nouralawyers.com',
-  whatsapp: (import.meta.env.PUBLIC_WHATSAPP_E164 as string | undefined) || null, // e.g. "9715XXXXXXXX" (digits only)
+  whatsapp: (import.meta.env.PUBLIC_WHATSAPP_E164 as string | undefined) || '971523392113', // digits only; override with PUBLIC_WHATSAPP_E164
   address: {
     street: '1702, The Oberoi Centre, Al A\u2019amal St',
     area: 'Business Bay',

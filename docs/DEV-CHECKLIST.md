@@ -18,8 +18,8 @@ Updated: 2026-12-17. Repo: https://github.com/afnanimad19-dot/noura-lawyers (bra
 - [x] Client approval of the preview (2026-12-17)
 - [x] Production release: `dpl_5mBUH31qhfGPA6fiNau2Zybf2Qda` from commit `20d58be`
 - [ ] Connect the GitHub repo in Vercel → Settings → Git so pushes to `main` auto-deploy
-- [ ] WhatsApp number (`PUBLIC_WHATSAPP_E164`) — WhatsApp CTAs are hidden until set
-- [ ] Email delivery credentials (`RESEND_API_KEY`, `LEAD_FROM_EMAIL` on a verified domain, `LEAD_TO_EMAIL`) — end-to-end delivery test after they are set
+- [x] Phone +971 52 339 2113 and WhatsApp (same number) supplied by client 2026-12-18; WhatsApp CTAs in header, hero, final section, mobile sticky bar and a floating desktop button
+- [ ] Email delivery via Resend — client is creating the account. Set in Vercel → Project → Settings → Environment Variables (Production + Preview): `RESEND_API_KEY`, `LEAD_FROM_EMAIL` (an address on a domain verified in Resend, e.g. `Noura Lawyers Website <leads@nouralawyers.com>`; for a first test Resend's `onboarding@resend.dev` can send only to the account owner's own email), `LEAD_TO_EMAIL` (comma-separated inboxes). Redeploy, then run an end-to-end submission
 - [ ] Tracking IDs (`PUBLIC_GTM_ID` or `PUBLIC_GA4_ID` + `PUBLIC_ADS_ID` + conversion labels)
 - [ ] Confirm business details (phone, email, address, firm-name spelling) and the team members shown per page; headshots
 - [ ] Final production domain → set `PUBLIC_SITE_URL` and update `public/robots.txt` sitemap line
@@ -52,6 +52,11 @@ Updated: 2026-12-17. Repo: https://github.com/afnanimad19-dot/noura-lawyers (bra
 
 ## Required credentials (set in Vercel → Project → Settings → Environment Variables)
 See `.env.example`. Minimum for launch: `RESEND_API_KEY`, `LEAD_FROM_EMAIL`, `LEAD_TO_EMAIL`, `PUBLIC_WHATSAPP_E164`, `PUBLIC_GTM_ID` (or GA4/Ads IDs + labels), `PUBLIC_SITE_URL`.
+
+## Content sources
+- Hero headlines, keywords, meta titles and CTAs: the client's Google Ads brief.
+- Service descriptions, FAQs, audience and process copy: written for these pages from the brief; legal procedure statements kept general.
+- Firm statements (Emirati-founded by Ms. Noura Almaazmi, established 2014, Business Bay office, rights of audience before all UAE courts, multicultural team, 20+ years of litigation experience, DIFC/DIAC/Dubai courts experience, dedicated Case Execution Department): taken from the existing website's own copy. The numeric stat tiles (20+ years, 8 cities, 4 practice areas, 100% confidential) were removed on 2026-12-18 at the client's request as unverified.
 
 ## Known limitations
 - Form delivery is not yet verified end to end (no email provider configured). The form reports an error and shows phone/email fallback until it is.

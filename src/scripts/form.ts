@@ -94,7 +94,7 @@ document.querySelectorAll<HTMLFormElement>('form.lead-form').forEach((form) => {
         return;
       }
       const msg = data.code === 'NOT_CONFIGURED'
-        ? `Our online form is temporarily unavailable. Please call us on ${form.dataset.phone || '+971 4 241 3555'} or email info@nouralawyers.com.`
+        ? `Our online form is temporarily unavailable. Please call us on ${form.dataset.phone || '+971 52 339 2113'} or email info@nouralawyers.com.`
         : data.code === 'RATE_LIMITED' ? 'Too many requests. Please try again in a few minutes or call us.'
         : data.code === 'VALIDATION' && data.field ? `Please check the ${data.field} field.`
         : 'We could not send your request just now. Please try again, or call us directly.';

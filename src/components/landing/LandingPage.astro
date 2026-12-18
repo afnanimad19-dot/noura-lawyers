@@ -2,7 +2,6 @@
 import type { LandingContent } from '../../content/landing/types';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import Hero from './Hero.astro';
-import TrustBar from './TrustBar.astro';
 import Intro from './Intro.astro';
 import ServiceCards from './ServiceCards.astro';
 import Audiences from './Audiences.astro';
@@ -15,7 +14,6 @@ const { content } = Astro.props;
 ---
 <LandingLayout content={content}>
   <Hero content={content} />
-  <TrustBar />
   <Intro content={content} />
   <ServiceCards content={content} />
   <Audiences content={content} />
