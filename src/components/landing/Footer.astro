@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="md:col-span-7 md:pl-10">
         <h2 class="font-body text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Contact</h2>
-        <address class="mt-4 grid gap-3 font-body text-sm not-italic text-white/75 sm:grid-cols-3">
+        <address class="mt-4 grid min-w-0 gap-3 font-body text-sm not-italic text-white/75 [overflow-wrap:anywhere] sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
           <p class="flex gap-2.5"><Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-gold" /><span>{firm.address.street}, {firm.address.area},<br />{firm.address.poBox}, {firm.address.city}, UAE</span></p>
           <p class="flex gap-2.5"><Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-gold" /><a href={`tel:${firm.phoneE164}`} data-track="call" class="hover:text-gold">{firm.phoneDisplay}</a></p>
           <p class="flex gap-2.5"><Icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-gold" /><a href={`mailto:${firm.email}`} data-track="email" class="hover:text-gold">{firm.email}</a></p>
